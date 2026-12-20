@@ -612,11 +612,52 @@
   <div class="section-header">
     <div class="section-eyebrow">Open source</div>
     <h2 class="section-title">Open Source Contribution</h2>
-    <p class="section-subtitle">Open source software I maintain and use at work.</p>
+    <p class="section-subtitle">Open source software I maintain.</p>
   </div>
 
   <div class="projects-grid">
 
+    <!-- best2 -->
+    <div class="project-card is-featured" style="--card-accent: var(--label-stats-text); --badge-color: var(--label-stats-text);">
+      <div class="talk-badge">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19c5 0 5-13 10-13s5 13 10 13"/><path d="M2 21.5h20"/></svg>
+        R package &middot; MIT
+      </div>
+      <h3 class="card-title">best2</h3>
+      <div class="card-year">2026 &middot; Bayesian comparison of groups in R &middot; Successor to the BEST package</div>
+      <p class="card-description">
+        A Bayesian alternative for comparing groups, for when you are more interested in the magnitude of the effect than in a p-value. It works for scientific studies and A/B tests. best2 helps you evaluate, in probabilistic terms, how large the difference between groups is and whether it is large enough to matter. The model uses a t distribution for each group (Kruschke, 2013), so a few extreme values do not distort the result. There are also models for conversions, counts, skewed outcomes, and times to an event. For A/B tests, best2 checks the metric and the data before any effect is read, helps to plan the sample size and the interim looks, and helps to decide the test against a region of practical equivalence.
+      </p>
+      <p class="card-outcome">
+        <span>Why it matters</span> A large p-value can't show that two groups are practically equal, and best2 can. The original BEST package was archived on CRAN in 2023. best2 reproduces its posterior when the classic priors are requested, and it beats the original package in performance and inference speed. The methods were tested on thousands of simulated experiments with a known truth, to confirm their reliability.
+      </p>
+      <div class="card-tech">
+        <span class="tech-tag">Bayesian Analysis</span>
+        <span class="tech-tag">A/B Testing</span>
+        <span class="tech-tag">Data Analysis</span>
+        <span class="tech-tag">Software Engineering</span>
+        <span class="tech-tag">Experimental Design</span>
+        <span class="tech-tag">R</span>
+        <span class="tech-tag">Stan</span>
+        <span class="tech-tag">CUPED</span>
+      </div>
+      <div class="card-links-row">
+        <a href="https://jospablo777.github.io/best2/" target="_blank" rel="noopener noreferrer" class="card-link card-link-primary">
+          Documentation
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="https://github.com/jospablo777/best2" target="_blank" rel="noopener noreferrer" class="card-link">
+          GitHub
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="https://jospablo777.r-universe.dev/best2" target="_blank" rel="noopener noreferrer" class="card-link">
+          R-universe
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- MageML -->
     <div class="project-card is-featured" style="--card-accent: var(--label-ml); --badge-color: var(--label-ml-text);">
       <div class="talk-badge">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="7" r="2.5"/><path d="M6 7.5v9"/><path d="M18 9.5c0 4-6 3.5-11 7.5"/></svg>
