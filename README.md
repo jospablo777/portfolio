@@ -9,7 +9,7 @@ index.html              Single page: hero, experience, talks, projects, open sou
 css/styles.css          Design tokens (dark + light) + all styles (incl. print stylesheet)
 js/main.js              Theme switch, filters, scroll reveal, scrollspy, mobile nav, email obfuscation
 og-cover.png            1200x630 social preview card
-JoseP_resume_2026.pdf   Descriptive filename (recruiters save it as-is)
+JoseP_resume_2027.pdf   Descriptive filename (recruiters save it as-is)
 robots.txt / sitemap.xml
 ```
 
