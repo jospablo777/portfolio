@@ -573,32 +573,43 @@
     </div>
 
     <!-- Real-time Fraud Prevention -->
-    <div class="project-card" data-labels="ml-eng,data-eng,mlops,fraud" style="--card-accent: var(--label-ml); animation-delay: 0.25s;">
+    <div class="project-card" data-labels="ml-eng,data-eng,mlops,fraud,simulation" style="--card-accent: var(--label-ml); animation-delay: 0.25s;">
       <div class="card-labels">
         <span class="card-label" style="--label-color: var(--label-ml-text);">ML Eng</span>
         <span class="card-label" style="--label-color: var(--label-data-eng-text);">Data Eng</span>
         <span class="card-label" style="--label-color: var(--label-mlops-text);">MLOps</span>
         <span class="card-label" style="--label-color: var(--label-fraud-text);">Fraud</span>
+        <span class="card-label" style="--label-color: var(--label-sim-text);">Simulation</span>
       </div>
       <h3 class="card-title">Real-Time Fraud Prevention System</h3>
-      <div class="card-year">2025 &middot; Work in progress</div>
+      <div class="card-year">2026 &middot; Version 2 &middot; Simulated bank with live card payments</div>
       <p class="card-description">
-        A sandbox for fraud triage, built as five microservices in Docker Compose. A FastAPI service generates transactions with the Synthetic Data Vault (SDV), Kafka streams the events, a Mage pipeline scores the transactions, and analysts review the high-risk cases in a Streamlit viewer over DuckDB.
+        A small version of the fraud system that a bank runs, to play with and to learn from. A simulated bank with 20,000 cards sends 46,000 payments a day to Kafka, and about 78 of them are fraud. MageML streams compare each payment with the past of its card and score it as it arrives. The scores go to a Delta table and the alerts to PostgreSQL. Analysts review the alerts in a Streamlit dashboard, and one command starts the whole system.
       </p>
-      <p class="card-outcome"><span>Why it matters</span> I use it to test queue prioritization end to end. It is still in development.</p>
+      <p class="card-outcome"><span>Why it matters</span> Each alert shows its expected loss and the reasons behind the score, and the analyst decides. On 14 test days of simulated payments, the system finds 79% of the fraud with 165 alerts a day, and 36% of those alerts are right. The median time from a payment to its score is 41 ms. In the crash test I killed four containers one after the other, and no payment was lost or counted twice.</p>
       <div class="card-tech">
+        <span class="tech-tag">Python</span>
         <span class="tech-tag">Kafka</span>
-        <span class="tech-tag">Streaming</span>
-        <span class="tech-tag">Mage</span>
+        <span class="tech-tag">Stream Processing</span>
+        <span class="tech-tag">MageML</span>
+        <span class="tech-tag">Explainable ML</span>
+        <span class="tech-tag">Delta Lake</span>
+        <span class="tech-tag">PostgreSQL</span>
         <span class="tech-tag">FastAPI</span>
-        <span class="tech-tag">SDV</span>
-        <span class="tech-tag">Docker Compose</span>
         <span class="tech-tag">Streamlit</span>
-        <span class="tech-tag">DuckDB</span>
+        <span class="tech-tag">Docker Compose</span>
       </div>
       <div class="card-links-row">
         <a href="https://github.com/jospablo777/fraud_prevention_mage" target="_blank" rel="noopener noreferrer" class="card-link">
           GitHub
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="https://github.com/jospablo777/fraud_prevention_mage/blob/main/docs/model-card.md" target="_blank" rel="noopener noreferrer" class="card-link">
+          Model Card
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="https://github.com/jospablo777/fraud_prevention_mage/blob/main/benchmarks/README.md" target="_blank" rel="noopener noreferrer" class="card-link">
+          Benchmarks
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
       </div>
