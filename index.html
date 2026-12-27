@@ -478,19 +478,22 @@
         <span class="card-label" style="--label-color: var(--label-tutorial-text);">Tutorial</span>
       </div>
       <h3 class="card-title">High-Performance Analytics Pipeline</h3>
-      <div class="card-year">2025</div>
+      <div class="card-year">Updated in December 2026 &middot; Python and Rust</div>
       <p class="card-description">
-        An end-to-end data pipeline on Iowa Liquor Sales (30M+ rows). It ingests concurrently from the SODA API, transforms with Polars, stores the data in DuckDB, runs geospatial analytics in R, and forecasts with sktime. It comes with a hands-on tutorial article.
+        A data pipeline that runs on your own computer. It takes 35.5 million rows of liquor sales from the API of the State of Iowa, transforms them with Polars, and stores them in monthly Parquet files that you can query with DuckDB. The same pipeline is written in Python and in Rust, so you can compare them block by block. The tutorial explains how to build it, and then uses the data for a map in R and a sales forecast in Python.
       </p>
-      <p class="card-outcome"><span>Why it matters</span> The whole pipeline, from ingestion to forecasting, runs on 30M+ rows on a single machine with no cluster.</p>
+      <p class="card-outcome"><span>Why it matters</span> With five years of sales (10.7 million rows), the original pipeline needed 36 GB of RAM. The new ones need around 1 GB, and they are ten times faster without counting the download. The complete data set runs on a laptop, with no cluster and no database server.</p>
       <div class="card-tech">
-        <span class="tech-tag">Mage</span>
+        <span class="tech-tag">MageML</span>
         <span class="tech-tag">Polars</span>
         <span class="tech-tag">DuckDB</span>
+        <span class="tech-tag">Parquet</span>
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">Rust</span>
         <span class="tech-tag">R</span>
-        <span class="tech-tag">sktime</span>
-        <span class="tech-tag">Geospatial</span>
+        <span class="tech-tag">skforecast</span>
         <span class="tech-tag">Forecasting</span>
+        <span class="tech-tag">Geospatial</span>
       </div>
       <div class="card-links-row">
         <a href="https://jospablo777.github.io/mage_duckdb_pipeline/data_pipeline_mage.html" target="_blank" rel="noopener noreferrer" class="card-link">
@@ -499,6 +502,10 @@
         </a>
         <a href="https://github.com/jospablo777/mage_duckdb_pipeline" target="_blank" rel="noopener noreferrer" class="card-link">
           GitHub
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="https://github.com/jospablo777/mage_duckdb_pipeline/blob/main/benchmarks/README.md" target="_blank" rel="noopener noreferrer" class="card-link">
+          Benchmarks
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
       </div>
@@ -737,9 +744,9 @@
     <li class="pub-item">
       <div class="pub-kind pub-kind-article">Tutorial</div>
       <div class="pub-body">
-        <h3 class="pub-title">Building a data pipeline for high-performance analytics</h3>
-        <div class="pub-meta">2025 &middot; Mage, Polars, DuckDB</div>
-        <p class="pub-desc">How to move data from the Socrata Open Data API into a local analytical store that is fast enough to query interactively.</p>
+        <h3 class="pub-title">Building a data pipeline with MageML, Polars, and DuckDB</h3>
+        <div class="pub-meta">Updated in December 2026 &middot; Python, Rust, R</div>
+        <p class="pub-desc">How to take 35.5 million rows from the Iowa Data Hub to Parquet files on your computer, and query them with DuckDB. The pipeline is built in Python and in Rust.</p>
         <a href="https://jospablo777.github.io/mage_duckdb_pipeline/data_pipeline_mage.html" target="_blank" rel="noopener noreferrer" class="card-link">
           Read article
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
