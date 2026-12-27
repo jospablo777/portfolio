@@ -442,28 +442,39 @@
         <span class="card-label" style="--label-color: var(--label-ts-text);">Time Series</span>
         <span class="card-label" style="--label-color: var(--label-tutorial-text);">Tutorial</span>
       </div>
-      <h3 class="card-title">Time-Series Feature Store (Mage + Feast)</h3>
-      <div class="card-year">2025 &middot; Codebase behind the DataDay Monterrey workshop</div>
+      <h3 class="card-title">Time-Series Feature Store (MageML + Feast)</h3>
+      <div class="card-year">Updated in December 2026 &middot; First presented at DataDay Monterrey 2025</div>
       <p class="card-description">
-        The codebase for my DataDay 2025 workshop in Monterrey, Mexico. It is a working feature store for time-series forecasting. Mage runs the orchestration, and Feast serves point-in-time correct features for training and inference.
+        A workshop to build a feature store for time-series forecasting. It turns 35.5 million liquor sales of Iowa into features, keeps them in Feast, and forecasts the bottles that each brand of stores will buy in the next eight weeks, by type of liquor. MageML runs the four pipelines, and a new model takes the place of the old one only if it passes the release rules. Everything runs on a laptop with less than 2 GB of RAM. You can follow it as a tutorial or as a presentation.
       </p>
-      <p class="card-outcome"><span>Why it matters</span> A feature joined at the wrong timestamp leaks future information into training, and nothing fails when it happens. This repository shows how to prevent that leakage when training and inference read the same features.</p>
+      <p class="card-outcome"><span>Why it matters</span> A feature with the wrong date leaks the future into the training, and nothing fails when it happens. The tutorial repeats that mistake on purpose. In the notebook, the model seems to miss only 1.4 of each 100 bottles one week ahead, and when it has to forecast for real it misses 18.6. With the right dates it misses 13.6.</p>
       <div class="card-tech">
         <span class="tech-tag">Python</span>
-        <span class="tech-tag">Mage</span>
+        <span class="tech-tag">MageML</span>
         <span class="tech-tag">Feast</span>
         <span class="tech-tag">DuckDB</span>
+        <span class="tech-tag">Polars</span>
+        <span class="tech-tag">LightGBM</span>
+        <span class="tech-tag">MLflow</span>
         <span class="tech-tag">SQLite</span>
         <span class="tech-tag">Forecasting</span>
         <span class="tech-tag">Feature Store</span>
       </div>
       <div class="card-links-row">
-        <a href="https://sg.com.mx/dataday/sessions/2025mty/construccion-de-un-feature-store-para-series-de-tiempo-con-mage-y-feast/" target="_blank" rel="noopener noreferrer" class="card-link">
-          Talk Page
+        <a href="https://jospablo777.github.io/time_series_feature_store/tutorial.html" target="_blank" rel="noopener noreferrer" class="card-link">
+          Read Tutorial
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="https://jospablo777.github.io/time_series_feature_store/" target="_blank" rel="noopener noreferrer" class="card-link">
+          Slides
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="https://github.com/jospablo777/time_series_feature_store" target="_blank" rel="noopener noreferrer" class="card-link">
           GitHub
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="https://sg.com.mx/dataday/sessions/2025mty/construccion-de-un-feature-store-para-series-de-tiempo-con-mage-y-feast/" target="_blank" rel="noopener noreferrer" class="card-link">
+          Talk Page
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
       </div>
