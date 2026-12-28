@@ -380,6 +380,7 @@
     <button class="filter-btn" type="button" aria-pressed="false" data-filter="ml-eng" style="--active-color: var(--label-ml); --active-text: var(--label-ml-text);">ML Eng</button>
     <button class="filter-btn" type="button" aria-pressed="false" data-filter="data-eng" style="--active-color: var(--label-data-eng); --active-text: var(--label-data-eng-text);">Data Eng</button>
     <button class="filter-btn" type="button" aria-pressed="false" data-filter="stats" style="--active-color: var(--label-stats); --active-text: var(--label-stats-text);">Stats</button>
+    <button class="filter-btn" type="button" aria-pressed="false" data-filter="causal" style="--active-color: var(--label-causal); --active-text: var(--label-causal-text);">Causal Inference</button>
     <button class="filter-btn" type="button" aria-pressed="false" data-filter="data-sci" style="--active-color: var(--label-data-sci); --active-text: var(--label-data-sci-text);">Data Science</button>
     <button class="filter-btn" type="button" aria-pressed="false" data-filter="mlops" style="--active-color: var(--label-mlops); --active-text: var(--label-mlops-text);">MLOps</button>
     <button class="filter-btn" type="button" aria-pressed="false" data-filter="api" style="--active-color: var(--label-api); --active-text: var(--label-api-text);">API</button>
@@ -557,25 +558,29 @@
     </div>
 
     <!-- Iowa Liquor Sales -->
-    <div class="project-card" data-labels="data-sci,stats,time-series,tutorial" style="--card-accent: var(--label-data-sci); animation-delay: 0.2s;">
+    <div class="project-card" data-labels="data-sci,stats,causal,time-series,tutorial" style="--card-accent: var(--label-data-sci); animation-delay: 0.2s;">
       <div class="card-labels">
         <span class="card-label" style="--label-color: var(--label-data-sci-text);">Data Science</span>
         <span class="card-label" style="--label-color: var(--label-stats-text);">Stats</span>
+        <span class="card-label" style="--label-color: var(--label-causal-text);">Causal Inference</span>
         <span class="card-label" style="--label-color: var(--label-ts-text);">Time Series</span>
         <span class="card-label" style="--label-color: var(--label-tutorial-text);">Tutorial</span>
       </div>
       <h3 class="card-title">Iowa Liquor Sales Analysis</h3>
-      <div class="card-year">2024</div>
+      <div class="card-year">Updated in December 2026 &middot; First published in 2024</div>
       <p class="card-description">
-        An analysis of 12 years of Iowa liquor sales (~28M invoices). It uses STL decomposition, isolation forest anomaly detection with PyCaret, and Bayesian estimation (BEST) to test whether inventory diversity drives sales and whether the pandemic increased alcohol consumption. Built in R with Python interop through reticulate, and published as a reproducible Quarto document.
+        An analysis of the liquor sales of Iowa, from 2012 to November 2026. It explores the time series with STL decomposition and an isolation forest, and compares the sales before and during the pandemic with best2. Then it asks how much of that change the pandemic caused, and if more products bring more sales. To answer, it uses causal diagrams (DAGs), a forecast of the world without a pandemic, placebo tests, and difference in differences. The article has eight charts that you can play with.
       </p>
-      <p class="card-outcome"><span>Why it matters</span> The number of different products on sale explains about 68% of the variation in monthly bottle sales per million people. Bottle sales during the pandemic were 14% higher on average than before it, and the credible interval starts at 8%. Anyone can re-run the Quarto document end to end.</p>
+      <p class="card-outcome"><span>Why it matters</span> Bottle sales were 14% higher during the pandemic than in the three years before, and a good part of that was growth that Iowa already had. Compared with the forecast without a pandemic, the stores bought 7.7% more alcohol in the first year (interval from 5.6 to 9.9%) and 5.3% more in the second. The effect of having more products depends on which months you compare, so the article plans an experiment to measure it.</p>
       <div class="card-tech">
         <span class="tech-tag">R</span>
+        <span class="tech-tag">Bayesian Inference</span>
+        <span class="tech-tag">Difference in Differences</span>
+        <span class="tech-tag">Counterfactuals</span>
         <span class="tech-tag">STL Decomposition</span>
         <span class="tech-tag">Anomaly Detection</span>
-        <span class="tech-tag">Bayesian Inference</span>
-        <span class="tech-tag">PyCaret</span>
+        <span class="tech-tag">best2</span>
+        <span class="tech-tag">DuckDB</span>
         <span class="tech-tag">Quarto</span>
       </div>
       <div class="card-links-row">

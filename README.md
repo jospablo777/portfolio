@@ -16,7 +16,7 @@ robots.txt / sitemap.xml
 ## Editing notes
 
 - **Adding a project:** copy a `.project-card` block in `#projects`. Set `data-labels`
-  to a comma-separated subset of `ml-eng, data-eng, stats, data-sci, mlops, api,
+  to a comma-separated subset of `ml-eng, data-eng, stats, causal, data-sci, mlops, api,
   simulation, time-series, fraud, tutorial` so the filter picks it up, and set `--card-accent`
   to the matching label colour.
 - **Adding a filter label:** add a `--label-x` / `--label-x-text` pair to both token
