@@ -532,18 +532,20 @@
         <span class="card-label" style="--label-color: var(--label-tutorial-text);">Tutorial</span>
       </div>
       <h3 class="card-title">ML Model API Microservice</h3>
-      <div class="card-year">2024</div>
+      <div class="card-year">Updated in December 2026 &middot; First published in 2024</div>
       <p class="card-description">
-        A microservice that predicts bike rentals with a CatBoost regression model. It has Pydantic request validation, automated unit, integration and inference tests with pytest, Docker containerization, and a CI/CD pipeline built with GitHub Actions. It comes with a tutorial article on software engineering practices for data scientists.
+        A microservice that predicts bike rentals with a CatBoost model and explains each prediction in bikes. A new version of the model has to beat a simple table in an exam with future months before it answers requests. Pytest checks the API, the model and the data, and GitHub Actions publishes the Docker image for Intel and ARM. The tutorial explains each part, and has two tools to break a request and to ask the model without a server.
       </p>
-      <p class="card-outcome"><span>Why it matters</span> I wrote this for data scientists who are moving into engineering. It applies validation, tests, containers, and CI/CD to a working model service.</p>
+      <p class="card-outcome"><span>Why it matters</span> With hours chosen at random, the first model seemed to miss by 63 bikes. With future months it missed by 128, more than a spreadsheet. The new one misses by 62. I also compared it with the 14 years of real trips that followed, and it needed a replacement after two months.</p>
       <div class="card-tech">
         <span class="tech-tag">FastAPI</span>
         <span class="tech-tag">CatBoost</span>
         <span class="tech-tag">Pydantic</span>
+        <span class="tech-tag">Polars</span>
         <span class="tech-tag">Docker</span>
         <span class="tech-tag">pytest</span>
         <span class="tech-tag">GitHub Actions</span>
+        <span class="tech-tag">uv</span>
       </div>
       <div class="card-links-row">
         <a href="https://jospablo777.github.io/ml_model_api/bikesharing_api.html" target="_blank" rel="noopener noreferrer" class="card-link">
@@ -774,8 +776,8 @@
       <div class="pub-kind pub-kind-article">Tutorial</div>
       <div class="pub-body">
         <h3 class="pub-title">Exposing an ML model through an API</h3>
-        <div class="pub-meta">2024 &middot; FastAPI, CatBoost, Docker, GitHub Actions</div>
-        <p class="pub-desc">Software engineering practices for data scientists, applied end to end to a real model service.</p>
+        <div class="pub-meta">Updated in December 2026 &middot; FastAPI, CatBoost, Docker, GitHub Actions</div>
+        <p class="pub-desc">Software engineering and MLOps for data scientists, applied end to end to a real model service: contracts, tests, delivery, an honest exam, explanations and monitoring.</p>
         <a href="https://jospablo777.github.io/ml_model_api/bikesharing_api.html" target="_blank" rel="noopener noreferrer" class="card-link">
           Read article
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
