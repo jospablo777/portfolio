@@ -1,5 +1,5 @@
-/* MageML: the visitor tries to break a pipeline. The rules are the ones of its documentation:
-   docs-md/guides/blocks/contracts-quarantine.md and the rollouts of docs-md/production/pipeline-services.md. */
+/* MageML: the visitor tries to break a pipeline. The rules are the ones of the two pages that the note links.
+   The old model that answers when the new one fails is in docs/production/pipeline-services/, on the same site. */
 (function orders() {
   const box = $('#orders'), room = $('#app-mage'), KINDS = ['good', 'amount', 'email', 'country', 'id', 'fixed'], GAP = 34, SPEED = 30;
   const TRICKS = {
@@ -9,6 +9,7 @@
     id: ['An order without its number', 'In this contract, an order without its number stops the pipeline. The order doesn’t reach the model, and nothing moves until you fix it.'],
     model: ['A new model that fails', 'The new model failed with an order, and the old one answered in its place, so the customer didn’t notice. The limit is 1% of errors, so the new model went back by itself.']
   };
+  const page = (path, title) => `<a href="https://jospablo777.github.io/mage-ml/docs/guides/${path}/" target="_blank" rel="noopener noreferrer">${title}</a>`;
   box.innerHTML = `
     <h3>Can you break this pipeline?</h3>
     <p>Orders come in, a contract checks them, and a model gives each one a score. Send something bad and see what happens.</p>
@@ -16,7 +17,7 @@
     <p class="now tall" role="status">All the orders are good for now.</p>
     <div class="stop-box"><div class="picks" role="group" aria-label="Things to send">${Object.entries(TRICKS).map(([k, t]) => `<button class="pick" type="button" data-trick="${k}">${t[0]}</button>`).join('')}</div>
     <button class="btn" type="button" id="fix" hidden>Give it a number</button></div>
-    <p class="note">The orders are invented, and the rules are examples from the documentation of MageML.</p>`;
+    <p class="note">The orders are invented. The rules come from two pages of the documentation of MageML, ${page('blocks/contracts-quarantine', 'Quarantine bad rows with a data contract')} and ${page('pipelines/model-rollout', 'Roll out a new model version')}.</p>`;
   const now = $('.now', box), fix = $('#fix', box), tried = new Set();
   let line = [], next = 0, belt = 0, moving = true, lamp = 0, lampFor = 0, hole = 0, bin = [], note = 0, face = 0, waiting = [];
   let rival = null; // the new model: how far it came down, the orders that it saw and its face
