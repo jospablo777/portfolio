@@ -37,7 +37,9 @@ robots.txt / sitemap.xml
   `css/style.css`, a `.l-x` rule next to the others, and a `.filter` button.
 - **Adding a game:** write its script with `scene()` of `js/core.js`, call `Story.add('name', 'I ...')`
   when the visitor plays, and add the name to `PLACES` in `js/building.js` and to `order` in
-  `js/ending.js`. The first list gives the bone, and the second one writes the note at the end.
+  `js/ending.js`. The first list gives the bone, and the second one writes the note at the end. After
+  `Story.add()`, call `reveal(answer)`. It moves the window until the answer is visible.
+- **Icons:** `icon('name')` needs a `<symbol id="i-name">` at the start of `<body>`.
 - **Interview:** each question is a button and a paragraph in `#ask`. The `data-ask` of the button
   matches the object of the room (`.spot`).
 - **Numbers:** the games use the results of each project (README, report or benchmarks), and the
@@ -58,7 +60,9 @@ robots.txt / sitemap.xml
 - Contrast: small text should hit 4.5:1 in both themes, measured against the surface it sits on.
 - Keyboard: the first Tab shows the skip link, Escape closes the menu and the windows, and the focus
   goes back to the button that opened the window.
-- Phones: no horizontal overflow at 320 and 390px, also inside the windows.
+- Phones: no horizontal overflow at 320 and 390px, also inside the windows. The Back button closes the
+  window and stays in the page.
+- Fraud desk: play the five payments. The final score shows a check or a cross in each square.
 - Without JavaScript: every section, project and answer of the interview is visible.
 - Print (`Cmd-P`): about 9 pages, with every section and every answer.
 

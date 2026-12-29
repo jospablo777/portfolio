@@ -16,7 +16,7 @@
     <p class="now tall" role="status">All the orders are good for now.</p>
     <div class="stop-box"><div class="picks" role="group" aria-label="Things to send">${Object.entries(TRICKS).map(([k, t]) => `<button class="pick" type="button" data-trick="${k}">${t[0]}</button>`).join('')}</div>
     <button class="btn" type="button" id="fix" hidden>Give it a number</button></div>
-    <p class="note">The orders are invented, and the rules are examples of the documentation of MageML.</p>`;
+    <p class="note">The orders are invented, and the rules are examples from the documentation of MageML.</p>`;
   const now = $('.now', box), fix = $('#fix', box), tried = new Set();
   let line = [], next = 0, belt = 0, moving = true, lamp = 0, lampFor = 0, hole = 0, bin = [], note = 0, face = 0, waiting = [];
   let rival = null; // the new model: how far it came down, the orders that it saw and its face
@@ -27,8 +27,9 @@
     now.innerHTML = TRICKS[kind][1];
     tried.add(kind);
     $(`[data-trick="${kind}"]`, box).classList.add('done');
-    if (tried.size === 5) now.innerHTML += ' <strong>You tried the five.</strong> My team at IBM runs MageML in production.';
+    if (tried.size === 5) now.innerHTML += ' <strong>You tried all five.</strong> My team at IBM runs MageML in production.';
     Story.add('orders', `I tried ${tried.size} of 5 ways to break the pipeline.`);
+    reveal(now);
   }
 
   /* While the pipeline is stopped, its only button is the one that fixes the order. */

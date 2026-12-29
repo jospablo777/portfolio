@@ -10,6 +10,19 @@ window.Story = {
   add(key, note) { this.notes[key] = note; document.dispatchEvent(new Event('story')); }
 };
 
+/* The answer of a game can be under the edge of a low window. The window moves until the answer is visible, and it
+   stays in its place if the visitor scrolled after the last click. */
+window.reveal = answer => {
+  const room = answer.closest('dialog');
+  if (room.scrollTop !== reveal.from) return;
+  const r = answer.getBoundingClientRect(), under = r.bottom + 16 - room.getBoundingClientRect().bottom;
+  if (under > 0) room.scrollBy({ top: Math.min(under, r.top - $('.bar', room).getBoundingClientRect().bottom - 12), behavior: still() ? 'instant' : 'smooth' });
+};
+['click', 'change'].forEach(n => document.addEventListener(n, e => {
+  const room = e.target.closest('dialog');
+  if (room) reveal.from = room.scrollTop;
+}, true));
+
 /* A drawing made with big pixels inside of a project window. paint() draws it. step(seconds) moves it, and its
    answer says if something still moves. The pictures load when the window opens for the first time. */
 window.scene = function (canvas, { height, least = 104, images = [], paint, step }) {
@@ -116,12 +129,19 @@ window.mailTo = (subject = '', body = '') => {
 };
 $('#mail').href = mailTo();
 
-(function copySummary() {
-  const button = $('#copy'), label = $('span', button);
-  button.addEventListener('click', async () => {
-    const text = 'José Pablo Barrantes\n' + $$('#summary-facts li').map(li => '- ' + li.textContent.trim()).join('\n') + '\nhttps://www.linkedin.com/in/jose-barrantes/\nhttps://github.com/jospablo777';
-    try { await navigator.clipboard.writeText(text); label.textContent = 'Copied'; }
-    catch (e) { label.textContent = 'Your browser did not allow it'; }
-    setTimeout(() => { label.textContent = 'Copy'; }, 2200);
-  });
+(function copies() {
+  const address = mailTo().split(':')[1];
+  const copy = (button, text) => {
+    const label = $('span', button);
+    button.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(text()); label.textContent = 'Copied'; }
+      catch (e) { label.textContent = 'Your browser did not allow it'; }
+      setTimeout(() => { label.textContent = 'Copy'; }, 2200);
+    });
+  };
+  $('#address').textContent = address;
+  $('.address').hidden = false;
+  copy($('#copy-address'), () => address);
+  copy($('#copy'), () => ['José Pablo Barrantes', ...$$('#summary-facts li').map(li => '- ' + li.textContent.trim()), address,
+    'https://jospablo777.github.io/portfolio/', 'https://www.linkedin.com/in/jose-barrantes/', 'https://github.com/jospablo777'].join('\n'));
 })();

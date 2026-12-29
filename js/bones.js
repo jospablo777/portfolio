@@ -5,7 +5,7 @@
   let need = 1, dog = null, left = false, steps = 0;
   box.innerHTML = `
     <h3>How many points are enough for you?</h3>
-    <p>47 people took a drug and 42 took a placebo, and then all of them took an intelligence test. (The study is made up, it is the example of Kruschke, 2013.) Each bone is a possible answer to how many points the drug adds, and the 20 bones are equally likely.</p>
+    <p>47 people took a drug and 42 took a placebo, and then all of them took an intelligence test. (The study is made up. It is the example in Kruschke, 2013.) Each bone is a possible answer to how many points the drug adds, and the 20 bones are equally likely.</p>
     <div class="play-scene"><canvas aria-hidden="true"></canvas></div>
     <div class="demo-row"><label class="wide-range">The drug is worth it if it adds <span><input type="range" min="0" max="2" step="0.1" value="1"> <span><output>1.0</output> points or more</span></span></label></div>
     <div role="status"></div>
@@ -52,7 +52,10 @@
     $('[role="status"]', box).innerHTML = `<p><strong>${n === 20 ? 'All the bones reach' : n === 0 ? 'No bone reaches' : `${n} of the 20 bones reach${n === 1 ? 'es' : ''}`} your line.</strong> ${need === 0 ? 'The group with the drug scores higher with a probability of 99%.' : n > 14 ? 'The drug probably adds that much.' : n > 5 ? 'It can go either way.' : n ? 'The drug hardly adds that much.' : 'The drug doesn’t add that much.'}</p>`;
   }
   input.addEventListener('input', () => { need = Number(input.value); $('output', box).textContent = need.toFixed(1); tell(); view.draw(); if (!still()) view.run(); });
-  input.addEventListener('change', () => Story.add('bones', `I asked for ${need.toFixed(1)} points or more, and ${agree()} of the 20 bones agreed.`));
+  input.addEventListener('change', () => {
+    Story.add('bones', `I asked for ${need.toFixed(1)} points or more, and ${agree()} of the 20 bones agreed.`);
+    reveal($('[role="status"]', box));
+  });
   view.drag(x => { const to = where(view.W); input.value = (x - to(0)) / (to(2) - to(0)) * 2; input.dispatchEvent(new Event('input')); input.dispatchEvent(new Event('change')); });
   tell();
 })();

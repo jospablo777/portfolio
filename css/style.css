@@ -206,7 +206,7 @@ section > .wrap > h2, .job h2, .contact h2 { margin-bottom: 18px; }
 .job-grid p + p { margin-top: 14px; }
 .summary-body { display: grid; grid-template-columns: 196px 1fr; }
 .summary-body img { width: 196px; height: 100%; object-fit: cover; object-position: 48% 40%; border-right: 3px solid var(--edge); }
-.summary-body ul { padding: 16px 18px 4px; font-size: 1rem; line-height: 1.45; }
+.summary-body ul { padding: 16px 18px 14px; font-size: 1rem; line-height: 1.45; }
 .summary-body li { padding-left: 18px; position: relative; }
 .summary-body li + li { margin-top: 9px; }
 .summary-body li::before { content: ''; position: absolute; left: 0; top: .5em; width: 6px; height: 6px; background: var(--red); }
@@ -368,6 +368,7 @@ dialog.app::backdrop { background: rgb(19 14 20 / .82); }
 .wide-range > span { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-weight: 400; }
 .wide-range input { flex: 1 1 220px; min-width: 0; height: 32px; accent-color: var(--red); }
 .wide-range output { font-variant-numeric: tabular-nums; }
+.app input:focus-visible { outline-offset: 0; }
 
 /* The boxes of the feature store */
 .crates { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 18px 0 16px; padding-bottom: 12px; }
@@ -460,6 +461,8 @@ dialog.app::backdrop { background: rgb(19 14 20 / .82); }
 .contact p:not(.lead) { max-width: 36em; }
 .photo figcaption { padding: 10px 14px; border-top: 3px solid var(--edge); font-size: 1rem; }
 .photo .bar { font-size: 1.5rem; min-height: 36px; }
+.address { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 18px; font-size: 1.125rem; font-weight: 500; }
+.address[hidden] { display: none; }
 .played { margin-top: 26px; padding: 18px 20px; background: var(--panel); max-width: 34em; box-shadow: 0 -3px 0 var(--edge), 0 3px 0 var(--edge), -3px 0 0 var(--edge), 3px 0 0 var(--edge); }
 .played li { margin-top: 6px; }
 .played p { margin-top: 12px; }

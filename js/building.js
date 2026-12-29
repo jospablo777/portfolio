@@ -46,19 +46,33 @@
 })();
 
 (function windows() {
+  let leaving = false; // history.back() takes a moment, and the visitor can open another window before it ends
+  const name = w => w.id.slice(4);
+  const step = id => { history.scrollRestoration = 'manual'; history.pushState({ app: id }, '', '#open-' + id); };
   const open = (id, keep) => {
     const w = $('#app-' + id);
     if (!w || w.open) return;
     w.showModal(); w.scrollTop = 0;
     w.dispatchEvent(new Event('opened'));
-    if (!keep) history.replaceState(null, '', '#open-' + id);
+    if (!keep && !leaving) step(id);
   };
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-open]');
     if (b) open(b.dataset.open);
     if (e.target.closest('[data-close]') || e.target.matches('dialog.app')) e.target.closest('dialog').close();
   });
-  $$('dialog.app').forEach(w => w.addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search)));
+  /* The Back button of the phone closes the window, and closing the window removes its step from the history. */
+  $$('dialog.app').forEach(w => w.addEventListener('close', () => {
+    if (history.state && history.state.app === name(w)) { leaving = true; history.back(); }
+    else if (location.hash === '#open-' + name(w)) history.replaceState(null, '', location.pathname + location.search);
+  }));
+  addEventListener('popstate', () => {
+    const w = $('dialog.app[open]');
+    history.scrollRestoration = 'auto';
+    if (w && leaving) step(name(w));
+    else if (w && location.hash !== '#open-' + name(w)) w.close();
+    leaving = false;
+  });
   const fromHash = () => { const m = location.hash.match(/^#open-(\w+)$/); if (m) open(m[1], true); };
   addEventListener('hashchange', fromHash);
   addEventListener('DOMContentLoaded', fromHash); // the games listen to the opening of their window, and their scripts come after this one

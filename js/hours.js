@@ -5,7 +5,7 @@
   let you = 150, grown = 0, done = false;
   box.innerHTML = `
     <h3>Build the tower of 8:00</h3>
-    <p>Each building is an hour of a working day in Washington, D.C., and its height is the average number of bikes that people rent. The one of 8:00 is missing. How tall is it?</p>
+    <p>Each building is an hour of a working day in Washington, D.C., and its height is the average number of bikes that people rent. The one for 8:00 is missing. How tall is it?</p>
     <div class="play-scene"><canvas role="img" aria-label="Buildings with the average rentals of each hour. At 7:00 there are 291 bikes, at 9:00 there are 242, and the highest one, at 17:00, has 525"></canvas></div>
     <div class="demo-row"><label class="wide-range">Bikes at 8:00 <span><input type="range" min="0" max="700" step="5" value="150"> <output>150</output></span></label> <button class="btn" type="button">See the real one</button></div>
     <div role="status"></div>`;
@@ -52,5 +52,6 @@
       <p><strong>It has 477 bikes${miss ? `, and you missed by ${miss}` : '. You got it'}.</strong> 477 is only the average. At 8:00 the city rented between 31 and 839 bikes, and it depended on the day and the weather.</p>
       <p>The model has to answer for each hour of each day. In its exam with future months, a table with the averages missed by 113 bikes, my first model by 128, and the new one by 62.</p>`;
     Story.add('hours', `I built the tower of 8:00 with ${you} bikes, and the real one has 477.`);
+    reveal($('[role="status"] p', box));
   });
 })();

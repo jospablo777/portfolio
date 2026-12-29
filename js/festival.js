@@ -1,20 +1,21 @@
-/* Orus Fest: the visitor chooses the crew of the bar. The results come from the simulation of the study
-   (2,000 tickets, 64 simulated nights per crew, output/tables/staffing_reliability.csv). */
+/* Orus Fest: the visitor chooses how many people serve beer. The results come from the simulation of the study
+   (2,000 tickets, 64 simulated nights per crew, output/tables/staffing_reliability.csv). They are the wait of 9 of 10 buyers
+   from 18:00 to 2:00. The wait of the text is the typical one from 18:00 to 20:00, which is the one that we saw in 2026. */
 (function festival() {
   const box = $('#festival'), room = $('#app-orus');
   // people, minutes that 9 of 10 buyers wait or less on a typical night and on a bad night, nights that meet the target
   const CREWS = [[4, 102, 146, 0], [6, 70, 106, 0], [8, 48, 79, 5], [10, 27, 58, 17], [12, 12, 43, 29], [15, 6.4, 34, 42], [18, 5.1, 23, 51], [21, 4.2, 13, 54], [24, 3.5, 8, 62], [27, 3, 5, 63]];
   let at = 0, tries = 0, line = 0, tick = 0, clock = 0, target = 0;
   box.innerHTML = `
-    <h3>How many people would you put at the bar?</h3>
-    <p>In 2026 about 4 people served beer. The target of the study is that 9 of 10 buyers wait 10 minutes or less.</p>
+    <h3>How many people should serve beer?</h3>
+    <p>In 2026 about 4 people served beer, and the line took over 40 minutes between 18:00 and 20:00. The simulation goes on until 2:00, and at 22:00 the wait is twice as long. The target is that 9 of 10 buyers wait 10 minutes or less.</p>
     <div class="demo-row">
       <div class="stepper"><button class="btn quiet" type="button" data-d="-1" aria-label="Fewer people">${icon('minus')}</button><output class="crew" aria-live="polite">4</output><button class="btn quiet" type="button" data-d="1" aria-label="More people">${icon('plus')}</button></div>
       <button class="btn" type="button" id="open-bar">Open the bar</button>
     </div>
     <div class="bar-scene"><canvas aria-hidden="true"></canvas></div>
-    <p class="note">Each person in the line is 2 minutes of wait. The crew wears white.</p>
-    <div id="bar-result" role="status"></div>`;
+    <div id="bar-result" role="status"></div>
+    <p class="note">Each person in the line is 2 minutes of wait. The crew wears white. The first 12 work at the bar, and the rest sell among the people. The buyers pay at the bar, as in the plan of the study.</p>`;
   const SHIRT = ['#ee6a3f', '#7cc9c6', '#c9973c', '#b99ad6', '#63c974', '#7fb0d8', '#d02c1a'], HAIR = ['#130e14', '#66402f', '#8a6526', '#33211f', '#978b98'], SKIN = ['#f0b186', '#a8714a', '#d58c66'];
 
   const view = scene($('canvas', box), {
@@ -66,8 +67,9 @@
     const verdict = people === 24 ? 'This is the crew that the study recommends, 12 at the bar and 12 on the floor.'
       : nights >= 60 ? 'It works. The study already reaches the target with 24 people.'
       : usual <= 10 ? 'The typical night is fine, and the bad nights still fail.' : 'The line is still too long.';
-    $('#bar-result', box).innerHTML = `<p><strong>${verdict}</strong> With ${people} people, 9 of 10 buyers wait ${usual} minutes or less on a typical night, and ${bad} on a bad one. The target is met on ${nights} of 64 simulated nights.</p>`;
-    Story.add('bar', nights >= 60 ? `I found a crew that works for the festival (${people} people) in ${tries} ${tries === 1 ? 'try' : 'tries'}.` : `I put ${people} people at the festival bar, and the wait was ${usual} minutes.`);
+    $('#bar-result', box).innerHTML = `<p><strong>${verdict}</strong> With ${people} people, 9 of 10 buyers wait up to ${usual} minutes on a typical night, and up to ${bad} on a bad one. The target is met on ${nights} of 64 simulated nights.</p>`;
+    Story.add('bar', nights >= 60 ? `I found a crew that works for the festival (${people} people) in ${tries} ${tries === 1 ? 'try' : 'tries'}.` : `I chose ${people} people to serve beer at the festival, and 9 of 10 buyers waited up to ${usual} minutes.`);
+    reveal($('#bar-result p', box));
   }
   $$('[data-d]', box).forEach(b => b.addEventListener('click', () => {
     at = Math.max(0, Math.min(CREWS.length - 1, at + Number(b.dataset.d)));

@@ -2,7 +2,14 @@
 (function desk() {
   const body = $('#desk-body'), count = $('#desk-count'), title = $('#desk-title'), dog = $('.desk-wrap > .pup');
   const euro = v => '€' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  let turn = 0, answers = [];
+  let turn = 0, answers = [], ready = 0;
+
+  /* The buttons share the same place, so the second click of a double click doesn't count. */
+  const once = act => () => {
+    if (performance.now() < ready) return;
+    ready = performance.now() + 450;
+    act();
+  };
 
   const mood = m => { dog.dataset.mood = ''; void dog.offsetWidth; dog.dataset.mood = m; };
 
@@ -30,7 +37,7 @@
       <ul class="facts">${p.facts.map(f => `<li>${f}</li>`).join('')}</ul>
       ${past(p)}
       <div class="choice"><button class="btn" type="button" data-stop="1">Stop it</button><button class="btn quiet" type="button" data-stop="0">Let it pass</button></div>`;
-    $$('[data-stop]', body).forEach(b => b.addEventListener('click', () => judge(b.dataset.stop === '1')));
+    $$('[data-stop]', body).forEach(b => b.addEventListener('click', once(() => judge(b.dataset.stop === '1'))));
     mood('calm');
     hold();
   }
@@ -43,14 +50,14 @@
       <div class="verdict" role="status">
         <span class="stamp ${p.fraud ? 'fraud' : 'genuine'}">${p.fraud ? 'Fraud' : 'Genuine'}</span>
         <p><strong>${right ? 'You were right.' : 'You were wrong.'}</strong> ${p.truth} ${p.said}</p>
-        <p class="why">${p.alert ? 'The reasons of the alert' : 'What looked normal'}</p>
+        <p class="why">${p.alert ? 'The reasons for the alert' : 'What looked normal'}</p>
         <ul class="chips ${p.alert ? 'hot' : 'cool'}">${p.why.map(w => `<li class="chip">${w}</li>`).join('')}</ul>
       </div>
       <div class="choice one"><button class="btn" type="button" id="next">${turn < PAYMENTS.length - 1 ? 'Next payment' : 'See the result'}</button></div>`;
     hold();
     mood(p.alert ? 'bark' : 'sleep');
     document.dispatchEvent(new CustomEvent('verdict', { detail: p.alert }));
-    $('#next').addEventListener('click', () => { turn++; turn < PAYMENTS.length ? show() : finish(); focusFirst(); });
+    $('#next').addEventListener('click', once(() => { turn++; turn < PAYMENTS.length ? show() : finish(); focusFirst(); }));
     $('#next').focus({ preventScroll: true });
   }
 
@@ -66,7 +73,7 @@
       <div class="choice"><a class="btn" href="#job">This is my job</a><button class="btn quiet" type="button" id="again">Play again</button></div>`;
     mood('happy');
     Story.add('desk', `I was right in ${you} of 5 payments at the fraud desk, and the model in ${model}.`);
-    $('#again').addEventListener('click', () => { turn = 0; answers = []; show(); focusFirst(); });
+    $('#again').addEventListener('click', once(() => { turn = 0; answers = []; show(); focusFirst(); }));
   }
 
   const focusFirst = () => {

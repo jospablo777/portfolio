@@ -6,7 +6,7 @@
   let size = 16, pipe = null, spots = [], time = 0, told = false;
   box.innerHTML = `
     <h3>Does it fit in your computer?</h3>
-    <p>Each square is 100 MB of memory. Choose a computer, and pour a pipeline into it. There is the original, and there are two new ones, in Python and in Rust. The three of them load the same five years of sales.</p>
+    <p>Each square is 100 MB of memory. Choose a computer, and pour a pipeline into it. There is the original, and there are two new ones, in Python and in Rust. All three load the same five years of sales.</p>
     <div class="picks even" role="group" aria-label="The memory of the computer">${SIZES.map(n => `<button class="pick" type="button" data-size="${n}" aria-pressed="${n === size}">${n} GB</button>`).join('')}</div>
     <div class="play-scene"><canvas aria-hidden="true"></canvas></div>
     <div class="demo-row"><button class="btn small" type="button" data-pipe="original">The original</button><button class="btn small" type="button" data-pipe="python">In Python</button><button class="btn small" type="button" data-pipe="rust">In Rust</button></div>
@@ -60,9 +60,10 @@
     told = true;
     const [name, n] = PIPES[pipe], out = (n - size * 10) / 10, needs = (n / 10).toFixed(1);
     $('.now', box).innerHTML = out > 0
-      ? `<strong>${out.toFixed(1)} GB don’t fit.</strong> ${name} needs ${needs} GB. The computer sends the rest to the disk, and everything gets slow. In mine, with 24 GB, it took 79 seconds, and the new ones take around 7.5.`
-      : `<strong>It fits.</strong> ${name} needs ${needs} GB, and ${(-out).toFixed(1)} GB are free. ${pipe === 'original' ? 'The new ones need around 1 GB.' : `In my computer it took ${PIPES[pipe][4]} seconds, and the original took 79.`}`;
-    Story.add('memory', `I poured ${pipe === 'original' ? 'the original pipeline' : `the pipeline in ${pipe === 'rust' ? 'Rust' : 'Python'}`} into a computer of ${size} GB, and ${out > 0 ? `${out.toFixed(1)} GB didn’t fit` : 'it fits'}.`);
+      ? `<strong>${out.toFixed(1)} GB don’t fit.</strong> ${name} needs ${needs} GB. The computer sends the rest to the disk, and everything gets slow. On mine, with 24 GB, it took 79 seconds, and the new ones take around 7.5.`
+      : `<strong>It fits.</strong> ${name} needs ${needs} GB, and ${(-out).toFixed(1)} GB are free. ${pipe === 'original' ? 'The new ones need around 1 GB.' : `On my computer it took ${PIPES[pipe][4]} seconds, and the original took 79.`}`;
+    Story.add('memory', `I poured ${pipe === 'original' ? 'the original pipeline' : `the pipeline in ${pipe === 'rust' ? 'Rust' : 'Python'}`} into a computer with ${size} GB, and ${out > 0 ? `${out.toFixed(1)} GB didn’t fit` : 'it fits'}.`);
+    reveal($('.now', box));
   }
   function pour() {
     time = 0; told = false; $('.now', box).textContent = '';

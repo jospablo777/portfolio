@@ -3,11 +3,12 @@
 (function cables() {
   const box = $('#cables'), room = $('#app-fraud'), NAMES = ['bank', 'kafka', 'scoring', 'alerts'];
   const TEXT = {
-    bank: ['The bank', 'The bank sends nothing now. Its clock is stored in Kafka, so it will go on from the same second.', 'The bank goes on from the same second.'],
-    kafka: ['Kafka', 'The bank can’t deliver its payments, so its clock stops too. In the test, there were no scores for 12.5 seconds.', 'Kafka is on again, and the payments go on.'],
-    scoring: ['The scoring', 'The payments wait in Kafka, in order. The ones that were on the belt went back to the line, so none is counted twice. In the test, the service was back in 1.4 seconds.', 'The scoring is on again, and the payments that were waiting get their scores.'],
-    alerts: ['The alerts', 'The payments still get their scores, and the alerts wait in Kafka. In the test, this database was off for 20 seconds, and no alert was lost.', 'The database is on again, and it receives the alerts that were waiting.']
+    bank: ['The bank', 'The bank sends nothing now. Its clock is stored in Kafka, so it will go on from the same second.', 'The bank goes on from the same second.', 'the bank'],
+    kafka: ['Kafka', 'The bank can’t deliver its payments, so its clock stops too. In the test, there were no scores for 12.5 seconds.', 'Kafka is on again, and the payments go on.', 'Kafka'],
+    scoring: ['The scoring', 'The payments wait in Kafka, in order. The ones that were on the belt went back to the line, so none is counted twice. In the test, the service was back in 1.4 seconds.', 'The scoring is on again, and the payments that were waiting get their scores.', 'the scoring'],
+    alerts: ['The alerts', 'The payments still get their scores, and the alerts wait in Kafka. In the test, this database was off for 20 seconds, and no alert was lost.', 'The database is on again, and it receives the alerts that were waiting.', 'the database of the alerts']
   };
+  const off = () => NAMES.filter(n => !on[n]).map(n => TEXT[n][3]), list = names => names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]} are` : `${names[0]} is`;
   box.innerHTML = `
     <h3>What if Little Mai pulls a cable?</h3>
     <p>The bank sends payments. Kafka keeps them in order, the scoring gives each one a score, and the alerts go to a database for the analysts. Choose a machine, and she will unplug it.</p>
@@ -15,8 +16,8 @@
     <div class="play-scene"><canvas aria-hidden="true"></canvas></div>
     <dl class="tally"><div><dt>Payments</dt><dd>0</dd></div><div><dt>Waiting</dt><dd>0</dd></div><div><dt>Scored</dt><dd>0</dd></div><div class="good"><dt>Lost</dt><dd>0</dd></div></dl>
     <p class="now" role="status">All the machines are on.</p>
-    <p class="proof" hidden>In the real test I killed the four containers one after the other, with 340 payments per second. At the end I compared 1,378,039 payments with the ones of the simulation. None was missing, and none was there twice.</p>
-    <p class="note">Here one of each eight payments raises an alert, so you can see them. In the simulated bank it is one of each 280.</p>`;
+    <p class="proof" hidden>In the real test I killed the four containers one after the other, with 340 payments per second. At the end I compared 1,378,039 payments with the ones in the simulation. None was missing, and none was there twice.</p>
+    <p class="note">Here one in eight payments raises an alert, so you can see them. In the simulated bank it is one in 280.</p>`;
   const buttons = $$('.switch', box), numbers = $$('.tally dd', box), now = $('.now', box), COLORS = ['#3d6296', '#c9973c', '#7552a0', '#35656c', '#978b98'];
   const on = { bank: true, kafka: true, scoring: true, alerts: true }, pulled = new Set();
   let sent = 0, scored = 0, clock = 0, release = 0, lamp = 0, lampFor = 0, belt = 0, walk = 0;
@@ -67,14 +68,16 @@
   function unplug(name) {
     on[name] = false; pulled.add(name);
     if (name === 'scoring') { line = [...toScore, ...line]; toScore = []; }
-    now.textContent = TEXT[name][1];
+    now.textContent = off().length > 1 ? `Now ${list(off())} off. Each machine goes on from the same place when you plug it in again.` : TEXT[name][1];
     Story.add('cables', `I let Little Mai unplug ${pulled.size} of the 4 machines of the fraud system, and it lost no payments.`);
+    reveal(now);
   }
   function plug(name) {
     if (jobs.includes(name)) { jobs = jobs.filter(j => j !== name); return; }
     on[name] = true;
-    now.textContent = TEXT[name][2];
+    now.textContent = off().length ? `${TEXT[name][3].replace(/^t/, 'T')} is on again, and ${list(off())} still off.` : TEXT[name][2];
     $('.proof', box).hidden = false;
+    reveal(now);
   }
 
   const view = scene($('canvas', box), {
@@ -112,7 +115,8 @@
     }
   });
   function count() {
-    [sent, sent - scored, scored, 0].forEach((v, i) => { const t = v.toLocaleString('en-US'); if (numbers[i].textContent !== t) numbers[i].textContent = t; });
+    const waiting = toKafka.length + line.length + toScore.length;
+    [sent, waiting, scored, sent - waiting - scored].forEach((v, i) => { const t = v.toLocaleString('en-US'); if (numbers[i].textContent !== t) numbers[i].textContent = t; });
   }
   /* The state of some seconds later, for the start and for the visitors without animations. */
   function jump(seconds) { while (jobs.length) errands(1); for (let t = 0; t < seconds; t += .05) flow(.05); count(); view.draw(); }

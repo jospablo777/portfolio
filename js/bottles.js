@@ -42,10 +42,11 @@
     done = true; view.draw();
     const miss = you.reduce((s, v, i) => s + Math.abs(v - real[i]), 0) / 3, extra = ['7.5% more', '5% more', 'no clear difference'];
     $('#bottle-result', box).innerHTML = `
-      <p><strong>You missed by ${miss.toFixed(2)} liters on average.</strong> The red level is the real one. The dashed line is the forecast of a world without a pandemic, made with the eight years before.</p>
+      <p><strong>You missed by ${miss.toFixed(2)} liters on average.</strong> The red level is the real one. The dashed line is the forecast of a world without a pandemic, made with the previous eight years.</p>
       <table class="table"><thead><tr><th scope="col">Year</th><th scope="col">You</th><th scope="col">Real</th><th scope="col">Without a pandemic</th><th scope="col">Effect</th></tr></thead>
       <tbody>${names.map((n, i) => `<tr><th scope="row">${n}</th><td>${you[i].toFixed(2)}</td><td>${real[i].toFixed(2)}</td><td>${forecast[i].toFixed(2)}</td><td>${extra[i]}</td></tr>`).join('')}</tbody></table>
       <p class="note">Each year goes from March to February.</p>`;
     Story.add('bottles', `I filled the bottles of Iowa and missed by ${miss.toFixed(2)} liters.`);
+    reveal($('#bottle-result p', box));
   });
 })();
