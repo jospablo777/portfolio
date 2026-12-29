@@ -62,6 +62,8 @@ robots.txt / sitemap.xml
   goes back to the button that opened the window.
 - Phones: no horizontal overflow at 320 and 390px, also inside the windows. The Back button closes the
   window and stays in the page.
+- Street of the career: walk to the end and back, also in a low window (1280x660). José and Little Mai
+  stay on the street, and at each stop they are in front of the building of the text.
 - Fraud desk: play the five payments. The final score shows a check or a cross in each square.
 - Without JavaScript: every section, project and answer of the interview is visible.
 - Print (`Cmd-P`): about 9 pages, with every section and every answer.

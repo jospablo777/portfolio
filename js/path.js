@@ -15,7 +15,7 @@
     const k = world.offsetWidth / 900, view = stage.clientWidth, cam = place / (N - 1) * Math.max(0, world.offsetWidth - view);
     const x = (66 + 150 * place) * k - 102 * (k / 3);
     world.style.transform = `translate3d(${-Math.round(cam)}px,0,0)`;
-    walker.style.transform = `translate3d(${Math.round(Math.max(0, Math.min(view - 208 * k / 3, x - cam)))}px,0,0)`;
+    walker.style.translate = `${Math.round(Math.max(0, Math.min(view - 208 * k / 3, x - cam)))}px 0`; // on a low screen `scale` makes the characters smaller, and it would also move them if this was a transform
     const now = Math.round(place);
     if (now !== on) {
       on = now;

@@ -241,11 +241,11 @@ section > .wrap > h2, .job h2, .contact h2 { margin-bottom: 18px; }
 .years button[aria-current] { color: var(--text); border-color: var(--red); }
 .live .street { display: block; position: relative; height: 300px; overflow: hidden; box-shadow: 0 -3px 0 var(--line), 0 3px 0 var(--line); }
 .world { position: absolute; inset: 0 auto 0 0; width: 2700px; background: url(../img/path.png) 0 0 / 2700px 300px; image-rendering: pixelated; will-change: transform; }
-.walker { position: absolute; left: 0; bottom: 21px; width: 204px; height: 108px; will-change: transform; }
+.walker { position: absolute; left: 0; bottom: 21px; width: 204px; height: 108px; will-change: translate; }
 .walker::before, .walker::after { content: ''; position: absolute; bottom: 0; image-rendering: pixelated; background-repeat: no-repeat; }
 .walker::before { left: 0; width: 99px; height: 108px; background: url(../img/jose-walk.png) 0 0 / 400% 100%; background-position-x: calc(var(--f, 1) * 33.333%); }
 .walker::after { left: 105px; width: 99px; height: 78px; background: url(../img/pup-walk.png) 0 0 / 400% 100%; background-position-x: calc(var(--g, 1) * 33.333%); }
-.walker.back { scale: -1 1; }
+.walker.back::before, .walker.back::after { scale: -1 1; }
 .walker.still::before { background-image: url(../img/jose-stand.png); background-size: 200% 100%; background-position-x: 0; animation: blink 4s steps(1) infinite; }
 .walker.still::after { width: 90px; height: 63px; background-image: url(../img/pup-sit.png); background-size: 400% 100%; background-position-x: 0; animation: tail .8s steps(2, jump-none) infinite; }
 @keyframes blink { 0%, 94%, 100% { background-position-x: 0; } 95% { background-position-x: 100%; } }
@@ -256,7 +256,6 @@ section > .wrap > h2, .job h2, .contact h2 { margin-bottom: 18px; }
 .live.short .street { height: 200px; }
 .live.short .world { width: 1800px; background-size: 1800px 200px; }
 .live.short .walker { scale: .6667; transform-origin: 0 100%; bottom: 14px; }
-.live.short .walker.back { scale: -.6667 .6667; transform-origin: 81.6px 100%; }
 .live.short .stops { margin-top: 16px; }
 .live.short .path-head h2 { font-size: 2.3333rem; }
 
