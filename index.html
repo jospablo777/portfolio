@@ -1,62 +1,78 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>José P. Barrantes - ML Engineer &amp; Data Scientist</title>
-<meta name="description" content="ML Engineer and Data Scientist based in Costa Rica. I manage the complexity that data introduces to ML-enabled systems, and I get those systems into production. Mostly fraud prevention.">
-<meta name="author" content="José P. Barrantes">
-<meta name="theme-color" content="#0d0d0d">
+<title>José Pablo Barrantes, Machine Learning Engineer</title>
+<meta name="description" content="Machine learning engineer in fraud prevention at IBM. A page to play with: fraud, data pipelines, feature stores, simulations and Bayesian statistics.">
+<meta name="author" content="José Pablo Barrantes">
 <link rel="canonical" href="https://jospablo777.github.io/portfolio/">
-<!-- Dark is the default for everyone. Light is opt-in through the nav toggle and
-     is remembered per visitor. Runs before first paint so a visitor who chose
-     light does not see a flash of dark. -->
-<script>
-(function () {
-  var t;
-  try { t = localStorage.getItem('theme'); } catch (e) {}
-  if (t !== 'light') t = 'dark';
-  document.documentElement.setAttribute('data-theme', t);
-  var m = document.querySelector('meta[name="theme-color"]');
-  if (m) m.setAttribute('content', t === 'light' ? '#faf8f5' : '#0d0d0d');
-})();
-</script>
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="en_US">
-<meta property="og:site_name" content="José P. Barrantes">
-<meta property="og:title" content="José P. Barrantes - ML Engineer &amp; Data Scientist">
-<meta property="og:description" content="ML Engineer at IBM Fraud Prevention Engineering. I work on ML platforms, feature stores, and keeping fraud analysts in the loop.">
+<meta property="og:site_name" content="José Pablo Barrantes">
+<meta property="og:title" content="José Pablo Barrantes, Machine Learning Engineer">
+<meta property="og:description" content="Machine learning engineer in fraud prevention at IBM. A page to play with: fraud, data pipelines, feature stores, simulations and Bayesian statistics.">
 <meta property="og:url" content="https://jospablo777.github.io/portfolio/">
 <meta property="og:image" content="https://jospablo777.github.io/portfolio/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="José P. Barrantes, ML Engineer and Data Scientist, Costa Rica">
+<meta property="og:image:alt" content="Pixel art of José Pablo Barrantes, with curly hair and glasses, and Little Mai, a small blonde dog, in front of a volcano at sunset">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="José P. Barrantes - ML Engineer &amp; Data Scientist">
-<meta name="twitter:description" content="ML Engineer at IBM Fraud Prevention Engineering. I work on ML platforms, feature stores, and keeping fraud analysts in the loop.">
+<meta name="twitter:title" content="José Pablo Barrantes, Machine Learning Engineer">
+<meta name="twitter:description" content="Machine learning engineer in fraud prevention at IBM. A page to play with: fraud, data pipelines, feature stores, simulations and Bayesian statistics.">
 <meta name="twitter:image" content="https://jospablo777.github.io/portfolio/og-cover.png">
-<meta name="twitter:image:alt" content="José P. Barrantes, ML Engineer and Data Scientist, Costa Rica">
+<meta name="twitter:image:alt" content="Pixel art of José Pablo Barrantes, with curly hair and glasses, and Little Mai, a small blonde dog, in front of a volcano at sunset">
+<meta name="theme-color" content="#1b151b">
+<script>
+  // Dark is the default for everyone. Light is applied before the first paint when the visitor chose it.
+  (function () {
+    var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    try { if (localStorage.getItem('motion') === 'off') document.documentElement.classList.add('still'); } catch (e) {}
+    document.documentElement.classList.add('js');
+  })();
+</script>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Person",
-  "name": "José P. Barrantes",
-  "alternateName": "Jose Pablo Barrantes",
+  "name": "José Pablo Barrantes",
+  "alternateName": [
+    "José P. Barrantes",
+    "Jose Pablo Barrantes"
+  ],
   "url": "https://jospablo777.github.io/portfolio/",
   "image": "https://jospablo777.github.io/portfolio/portfolio_pic.jpg",
   "jobTitle": "Machine Learning Engineer",
-  "description": "ML Engineer and Data Scientist specializing in managing the complexity that data introduces to ML-enabled systems, and in getting those systems into production.",
-  "worksFor": { "@type": "Organization", "name": "IBM" },
-  "address": { "@type": "PostalAddress", "addressCountry": "CR" },
-  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Universidad de Costa Rica" },
-  "knowsLanguage": ["en", "es"],
+  "description": "Machine learning engineer in fraud prevention at IBM. A page to play with: fraud, data pipelines, feature stores, simulations and Bayesian statistics.",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "IBM"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "CR"
+  },
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Universidad de Costa Rica"
+  },
+  "knowsLanguage": [
+    "en",
+    "es"
+  ],
   "knowsAbout": [
-    "Machine Learning Engineering", "Fraud Prevention", "MLOps",
-    "Feature Stores", "Bayesian Data Analysis", "Causal Inference",
-    "Time Series Forecasting", "Human-in-the-Loop Systems",
+    "Machine Learning Engineering",
+    "Fraud Prevention",
+    "MLOps",
+    "Feature Stores",
+    "Bayesian Data Analysis",
+    "Causal Inference",
+    "Time Series Forecasting",
+    "Human-in-the-Loop Systems",
     "Agent-Based Simulation"
   ],
   "sameAs": [
@@ -65,881 +81,580 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@700;900&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="preload" href="fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ubuntu-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<noscript><style>dialog.app{display:block;position:static;margin:24px auto;max-height:none} .desk-body{min-height:0!important} .shut,.demo,[data-open],.filters,.lit,#copy,#motion,.theme,.burger{display:none!important} .menu{display:flex!important;position:static;flex-flow:row wrap;gap:4px 18px;padding:0;border:0} .top{position:static} .top nav{flex-wrap:wrap} .ask-btn{height:auto} .asks{gap:24px} .reply{padding-top:8px} .ask .sub{display:none}</style></noscript>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-play" viewBox="0 0 8 8"><path d="M0 0h2v1h-2zM0 1h4v1h-4zM0 2h6v1h-6zM0 3h8v1h-8zM0 4h8v1h-8zM0 5h6v1h-6zM0 6h4v1h-4zM0 7h2v1h-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 12 8"><path d="M0 0h12v1h-12zM0 1h2v1h-2zM10 1h2v1h-2zM0 2h1v1h-1zM2 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM0 4h1v1h-1zM4 4h4v1h-4zM11 4h1v1h-1zM0 5h1v1h-1zM11 5h1v1h-1zM0 6h1v1h-1zM11 6h1v1h-1zM0 7h12v1h-12z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 12 10"><path d="M0 0h8v1h-8zM0 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM4 3h8v1h-8zM0 4h1v1h-1zM4 4h1v1h-1zM11 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM11 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM11 6h1v1h-1zM0 7h5v1h-5zM11 7h1v1h-1zM4 8h1v1h-1zM11 8h1v1h-1zM4 9h8v1h-8z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 13 13"><path d="M6 0h1v1h-1zM6 1h1v1h-1zM2 2h1v1h-1zM10 2h1v1h-1zM3 3h1v1h-1zM5 3h3v1h-3zM9 3h1v1h-1zM5 4h3v1h-3zM4 5h5v1h-5zM0 6h2v1h-2zM4 6h5v1h-5zM11 6h2v1h-2zM4 7h5v1h-5zM5 8h3v1h-3zM3 9h1v1h-1zM5 9h3v1h-3zM9 9h1v1h-1zM2 10h1v1h-1zM10 10h1v1h-1zM6 11h1v1h-1zM6 12h1v1h-1z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 11 11"><path d="M3 0h5v1h-5zM2 1h4v1h-4zM1 2h4v1h-4zM0 3h5v1h-5zM0 4h4v1h-4zM0 5h4v1h-4zM0 6h5v1h-5zM10 6h1v1h-1zM0 7h6v1h-6zM9 7h2v1h-2zM1 8h9v1h-9zM2 9h7v1h-7zM3 10h5v1h-5z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 12 14"><path d="M0 0h1v1h-1zM11 0h1v1h-1zM0 1h2v1h-2zM10 1h2v1h-2zM0 2h12v1h-12zM0 3h12v1h-12zM0 4h12v1h-12zM0 5h2v1h-2zM4 5h4v1h-4zM10 5h2v1h-2zM0 6h2v1h-2zM4 6h4v1h-4zM10 6h2v1h-2zM0 7h12v1h-12zM1 8h10v1h-10zM3 9h6v1h-6zM1 10h1v1h-1zM3 10h6v1h-6zM2 11h8v1h-8zM3 12h6v1h-6zM3 13h6v1h-6z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 12 11"><path d="M0 0h12v1h-12zM0 1h12v1h-12zM0 2h2v1h-2zM3 2h9v1h-9zM0 3h12v1h-12zM0 4h2v1h-2zM3 4h1v1h-1zM5 4h1v1h-1zM8 4h4v1h-4zM0 5h2v1h-2zM3 5h1v1h-1zM6 5h2v1h-2zM9 5h3v1h-3zM0 6h2v1h-2zM3 6h1v1h-1zM5 6h3v1h-3zM9 6h3v1h-3zM0 7h2v1h-2zM3 7h1v1h-1zM5 7h3v1h-3zM9 7h3v1h-3zM0 8h2v1h-2zM3 8h1v1h-1zM5 8h3v1h-3zM9 8h3v1h-3zM0 9h12v1h-12zM0 10h12v1h-12z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 9 13"><path d="M3 0h3v1h-3zM2 1h5v1h-5zM2 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM2 3h5v1h-5zM2 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM2 5h5v1h-5zM0 6h1v1h-1zM2 6h5v1h-5zM8 6h1v1h-1zM0 7h1v1h-1zM3 7h3v1h-3zM8 7h1v1h-1zM1 8h1v1h-1zM7 8h1v1h-1zM2 9h5v1h-5zM4 10h1v1h-1zM4 11h1v1h-1zM2 12h5v1h-5z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 11 11"><path d="M2 0h9v1h-9zM2 1h1v1h-1zM10 1h1v1h-1zM2 2h1v1h-1zM4 2h5v1h-5zM10 2h1v1h-1zM2 3h1v1h-1zM10 3h1v1h-1zM2 4h1v1h-1zM4 4h4v1h-4zM10 4h1v1h-1zM2 5h1v1h-1zM10 5h1v1h-1zM2 6h1v1h-1zM10 6h1v1h-1zM2 7h9v1h-9zM1 8h2v1h-2zM10 8h1v1h-1zM0 9h1v1h-1zM3 9h8v1h-8zM0 10h11v1h-11z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 7 7"><path d="M0 0h1v1h-1zM6 0h1v1h-1zM0 1h2v1h-2zM5 1h2v1h-2zM1 2h2v1h-2zM4 2h2v1h-2zM2 3h3v1h-3zM1 4h2v1h-2zM4 4h2v1h-2zM0 5h2v1h-2zM5 5h2v1h-2zM0 6h1v1h-1zM6 6h1v1h-1z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 12 10"><path d="M0 0h12v1h-12zM0 1h12v1h-12zM0 4h12v1h-12zM0 5h12v1h-12zM0 8h12v1h-12zM0 9h12v1h-12z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 8 8"><path d="M3 0h2v1h-2zM3 1h2v1h-2zM3 2h2v1h-2zM0 3h8v1h-8zM0 4h8v1h-8zM3 5h2v1h-2zM3 6h2v1h-2zM3 7h2v1h-2z"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 8 2"><path d="M0 0h8v1h-8zM0 1h8v1h-8z"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
 
-<a class="skip-link" href="#main">Skip to content</a>
-
-<div class="scroll-progress" aria-hidden="true"></div>
-
-<nav>
-  <a class="nav-logo" href="#about">JP<span>.</span>Barrantes</a>
-
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#about">About</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#talks">Talks</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#open-source">Open Source</a></li>
-    <li><a href="#writing">Writing</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-
-  <div class="nav-right">
-    <a class="nav-icon" href="https://github.com/jospablo777" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
-    </a>
-    <a class="nav-icon" href="https://www.linkedin.com/in/jose-barrantes/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-    </a>
-    <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light theme">
-      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M1.5 12H4M20 12h2.5M4.2 19.8L6 18M18 6l1.8-1.8"/></svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
-    </button>
-    <a class="nav-cta" href="JoseP_resume_2027.pdf" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-      Resume
-    </a>
-    <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
+<header class="top">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="#main"><svg class="mark" viewBox="0 0 17 11" aria-hidden="true"><path d="M0 4h2v5h-2z M3 0h2v9h-2z M6 2h2v7h-2z M9 5h2v4h-2z M12 7h2v2h-2z M0 10h17v1H0z"/><path class="odd" d="M15 7h2v2h-2z"/></svg> JP Barrantes</a>
+    <ul class="menu" id="menu">
+      <li><a href="#job">My job</a></li>
+      <li><a href="#path">Path</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#ask">Interview</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li class="phone"><a href="https://github.com/jospablo777" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li class="phone"><a href="https://www.linkedin.com/in/jose-barrantes/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+    </ul>
+    <div class="top-right">
+      <a class="icon" href="https://github.com/jospablo777" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg></a>
+      <a class="icon" href="https://www.linkedin.com/in/jose-barrantes/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+      <button class="icon theme" type="button" aria-label="Switch to the light theme"><svg class="ic for-dark" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic for-light" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <a class="btn small" href="JoseP_resume_2027.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+      <button class="icon burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </nav>
+</header>
 
 <main id="main">
 
-<div class="hero" id="about">
-  <div class="hero-bg-glow"></div>
-  <div class="hero-grid">
+<!-- 1. The fraud desk -->
+<section class="hero" aria-labelledby="name">
+  <div class="scene">
+  <canvas class="belt" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
     <div class="hero-text">
-      <div class="hero-eyebrow">ML Engineer &amp; Data Scientist</div>
-      <h1 class="hero-name">José P.<br>Barrantes</h1>
-      <p class="hero-current">
-        <span class="pulse-dot" aria-hidden="true"></span>
-        <span>Currently ML Engineer at <strong>IBM</strong>, Fraud Prevention Engineering</span>
-      </p>
-      <p class="hero-value-prop">I specialize in managing the complexity that data introduces to ML-enabled systems, and in getting those systems into production.</p>
-      <p class="hero-bio">
-        Day to day, I work on ML platforms, data pipelines, and the services that put a model in front of a fraud analyst. I choose the method for each question. I use gradient boosting, Bayesian analysis, causal inference, and deep learning, and some questions only need a good plot.
-      </p>
-      <div class="hero-meta">
-        <div class="meta-item">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          Costa Rica
-        </div>
-        <div class="meta-item">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-          M.Sc. Computer Science (thesis stage, 2027) · B.Sc. Biology
-        </div>
-        <div class="meta-item">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10A15.3 15.3 0 0112 2z"/></svg>
-          EN · ES
-        </div>
-      </div>
-      <div class="hero-actions">
-        <a href="#projects" class="hero-cta">
-          View Projects
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a href="JoseP_resume_2027.pdf" download class="hero-cta hero-cta-ghost">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Download Resume
-        </a>
-      </div>
+      <div class="hello jose jose-wave" role="img" aria-label="A pixel drawing of José with curly hair, glasses and a plaid shirt, saying hello"></div>
+      <h1 id="name">José Pablo <span>Barrantes</span></h1>
+      <p class="lead">I am a machine learning engineer at IBM. I build systems that help people stop fraud.</p>
+      <p>This page tells how I work, how I got here, and what I build.</p>
+      <p class="cta"><a class="btn" href="#projects">See the projects</a> <a class="btn quiet" href="JoseP_resume_2027.pdf" target="_blank" rel="noopener noreferrer">Resume</a> <a class="btn quiet" href="#summary">30-second version</a></p>
     </div>
-
-    <div class="hero-right">
-      <div class="hero-photo-wrapper">
-        <img class="hero-photo" src="portfolio_pic.jpg" alt="Portrait of José P. Barrantes" width="900" height="1200" fetchpriority="high" decoding="async">
-      </div>
-      <div class="hero-stats">
-        <div class="stat-card">
-          <div class="stat-number">8+</div>
-          <div class="stat-label">Years in data</div>
+    <div class="desk-wrap" id="desk">
+      <div class="pup" data-mood="calm" role="img" aria-label="Little Mai, a small blonde dog with scruffy hair and a blue harness, sits on the fraud desk"></div>
+      <section class="win desk" aria-labelledby="desk-title">
+        <div class="bar"><h2 id="desk-title">Would you stop this payment?</h2><span class="count" id="desk-count">1 of 5</span></div>
+        <div class="desk-body" id="desk-body">
+          <p>This game needs JavaScript. It shows five payments from the simulated bank of my fraud project.</p>
         </div>
-        <div class="stat-card">
-          <div class="stat-number">50+</div>
-          <div class="stat-label">Projects delivered</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">30&times;</div>
-          <div class="stat-label">Faster pipelines</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">5</div>
-          <div class="stat-label">Industries</div>
-        </div>
-      </div>
-      <p class="hero-stats-note">
-        2 conference talks &middot; 1 peer-reviewed paper &middot; 900+ students trained
-      </p>
+      </section>
     </div>
   </div>
-</div>
-
-<!-- ── Experience ── -->
-<section id="experience">
-  <div class="section-header">
-    <div class="section-eyebrow">Career</div>
-    <h2 class="section-title">Experience</h2>
-    <p class="section-subtitle">Eight years of building data products in fintech, cybersecurity, financial risk, and research.</p>
   </div>
+  <p class="belt-note wrap">The cards pass at the real speed of the simulated bank in my <a href="#fraud">fraud project</a>: 46,000 payments a day, one every 1.9 seconds. About 78 a day are fraud. <button class="as-link" type="button" id="motion">Stop the animations</button></p>
+</section>
 
-  <ol class="timeline">
+<!-- 2. The job -->
+<section class="job" id="job">
+  <div class="wrap">
+    <div class="job-grid">
+      <div>
+        <h2>That is my job</h2>
+        <p>At IBM, in Fraud Prevention Engineering, I lead fraud science research on patterns such as camouflage, non-payment intent, and impersonation, and we turn the findings into ML prediction services.</p>
+        <p>I designed and built the team’s first ML platform and the anomaly detection engine that runs on it. The system scores every fraud case, which cut our reaction time and saves the company money. This work earned me the IBM Entrepreneur Award 2026.</p>
+      </div>
+      <section class="win summary" id="summary" aria-labelledby="summary-title">
+        <div class="bar"><h3 id="summary-title">The 30-second version</h3></div>
+        <div class="summary-body">
+          <img src="portfolio_pic.jpg" width="800" height="1111" alt="José Pablo Barrantes sits on a railing in a city street at night" loading="lazy" decoding="async">
+          <ul id="summary-facts">
+            <li>Machine learning engineer and data scientist, 8+ years in data.</li>
+            <li>Now at IBM. Before: Moody’s Analytics, Arkose Labs, and BAC Credomatic.</li>
+            <li>Fraud prevention, ML platforms, data pipelines, Bayesian statistics, and causal inference.</li>
+            <li>M.Sc. in Computer Science (thesis stage, 2027) and B.Sc. in Biology.</li>
+            <li>Costa Rica (UTC−6). English and Spanish.</li>
+          </ul>
+        </div>
+        <p class="summary-actions"><button class="btn small quiet" type="button" id="copy"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> <span>Copy</span></button> <a class="btn small" href="JoseP_resume_2027.pdf" target="_blank" rel="noopener noreferrer">Resume</a> <a class="btn small quiet" href="#contact">Write to me</a></p>
+      </section>
+    </div>
+    <h3 class="comic-title">Twenty cases on a Monday</h3>
+    <p class="sub">With this story I explain how I design a fraud system. The team and its numbers are invented.</p>
+    <ol class="comic">
+      <li><div class="art art-comic-monday" style="--w:116;--h:64;--n:4" aria-hidden="true"></div><h4>The day is too short</h4><p>Twenty cases wait for three analysts, and each one takes an hour. When the day ends, two of them are still there.</p></li>
+      <li><div class="art art-comic-model" style="--w:116;--h:64;--n:4" aria-hidden="true"></div><h4>The model takes fifteen</h4><p>It answers the twenty in less than a minute. Fifteen are easy, and the last five are different. One of them is a payment from a hotel in Lima at three in the morning, and the model says 40%.</p></li>
+      <li><div class="art art-comic-people" style="--w:116;--h:64;--n:4" aria-hidden="true"></div><h4>The analysts take the other five</h4><p>They finish before lunch, and somebody has time to call the hotel in Lima. Their answers go back to the rules and to the model.</p></li>
+    </ol>
+    <p class="after-comic">I presented this design at Nerdearla Chile 2026, and then I wrote an article with the parts that didn’t fit in the talk.</p>
+    <p class="cta"><a class="btn small" href="https://jospablo777.github.io/fraud_ml_design_pattern/technical_article.html" target="_blank" rel="noopener noreferrer">Read the article</a> <a class="btn small quiet" href="https://nerdearla.com/nerdflix/tHTcBGFZgZ4/" target="_blank" rel="noopener noreferrer">Watch the talk, in Spanish</a></p>
+  </div>
+</section>
 
-    <li class="timeline-item is-current">
-      <div class="timeline-date">2025 - Present</div>
-      <div class="timeline-body">
-        <h3 class="timeline-role">Machine Learning Engineer</h3>
-        <div class="timeline-org">IBM &middot; Fraud Prevention Engineering &middot; Costa Rica</div>
-        <p class="timeline-desc">
-          I lead fraud science research on patterns such as camouflage, non-payment intent, and impersonation, and we turn the findings into ML prediction services. I develop models, and most of my time goes to building and deploying ML products on IBM Cloud with fraud analysts, software engineers, and business teams.
-        </p>
-        <ul class="timeline-wins">
-          <li>I designed and built the team's first ML platform and the anomaly detection engine that runs on it. The system scores every fraud case, which cut our reaction time and saves the company money.</li>
-          <li>This work earned me the <strong>IBM Entrepreneur Award 2026</strong>. More developments on the way :)</li>
+<!-- 3. The path -->
+<section class="path" id="path" aria-labelledby="path-title">
+  <div class="path-stage">
+    <div class="wrap path-head">
+      <h2 id="path-title">I came here from biology</h2>
+      <ul class="years" aria-label="Go to a year"><li><button type="button" data-stop="0">2011 – 2018</button></li><li><button type="button" data-stop="1">2019</button></li><li><button type="button" data-stop="2">2020 – 2021</button></li><li><button type="button" data-stop="3">2021 – 2023</button></li><li><button type="button" data-stop="4">2023 – 2024</button></li><li><button type="button" data-stop="5">2025 – Present</button></li></ul>
+    </div>
+    <div class="street" aria-hidden="true"><div class="world"></div><div class="walker"></div></div>
+    <ol class="stops wrap">
+        <li class="stop" data-i="0">
+          <div class="place" style="--i:0" aria-hidden="true"></div>
+          <div class="stop-text">
+            <p class="when">2011 – 2018</p>
+            <h3>Universidad de Costa Rica</h3>
+            <p class="role">Teaching assistant, Biology</p>
+            <p>I taught biology to more than 900 students, with lectures and laboratory techniques. I also studied bats with the Chaverri Lab, and that work became <a href="#papers">three papers</a>.</p>
+          </div>
+        </li>
+        <li class="stop" data-i="1">
+          <div class="place" style="--i:1" aria-hidden="true"></div>
+          <div class="stop-text">
+            <p class="when">2019</p>
+            <h3>Ulm University, Germany</h3>
+            <p class="role">Research intern</p>
+            <p>Six months of training in machine learning and deep learning, and an internship in evolutionary ecology.</p>
+          </div>
+        </li>
+        <li class="stop" data-i="2">
+          <div class="place" style="--i:2" aria-hidden="true"></div>
+          <div class="stop-text">
+            <p class="when">2020 – 2021</p>
+            <h3>BAC Credomatic</h3>
+            <p class="role">Data scientist</p>
+            <p>I was the lead scientist for Kash App, the BAC-backed app to move money across Central America. I developed and deployed more than 50 projects for the Marketing, UX, Fraud Prevention, and Compliance chapters, and I saved budget on licenses with our own R Shiny dashboards.</p>
+          </div>
+        </li>
+        <li class="stop" data-i="3">
+          <div class="place" style="--i:3" aria-hidden="true"></div>
+          <div class="stop-text">
+            <p class="when">2021 – 2023</p>
+            <h3>Arkose Labs</h3>
+            <p class="role">Security data analyst</p>
+            <p>I protected our customers from cyberattacks. I found attack patterns in real time to identify, describe, and stop them, and then explained to the customers how we handled their fraudulent traffic. Our team was awarded internally several times for this work.</p>
+          </div>
+        </li>
+        <li class="stop" data-i="4">
+          <div class="place" style="--i:4" aria-hidden="true"></div>
+          <div class="stop-text">
+            <p class="when">2023 – 2024</p>
+            <h3>Moody’s Analytics</h3>
+            <p class="role">Assistant director, data scientist</p>
+            <p>I worked with large databases of climate and public financial data. I parallelized our code and made it run up to 30x faster, tested several models for risk and time series, and automated the reports for our customers.</p>
+          </div>
+        </li>
+        <li class="stop" data-i="5">
+          <div class="place" style="--i:5" aria-hidden="true"></div>
+          <div class="stop-text">
+            <p class="when">2025 – Present</p>
+            <h3>IBM</h3>
+            <p class="role">Machine learning engineer</p>
+            <p>Fraud Prevention Engineering. I built the team’s first ML platform and the anomaly detection engine that scores every fraud case. More developments on the way :)</p>
+          </div>
+        </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4. The projects -->
+<section class="projects" id="projects">
+  <div class="wrap">
+    <h2>I also build systems that you can open</h2>
+    <p class="sub">Each room is a project. Choose a subject and its lights turn on.</p>
+    <div class="filters" role="group" aria-label="Subjects"><button class="filter" type="button" data-filter="all" aria-pressed="true">All the lights</button><button class="filter l-ml-eng" type="button" data-filter="ml-eng" aria-pressed="false">ML Eng</button><button class="filter l-data-eng" type="button" data-filter="data-eng" aria-pressed="false">Data Eng</button><button class="filter l-stats" type="button" data-filter="stats" aria-pressed="false">Stats</button><button class="filter l-causal" type="button" data-filter="causal" aria-pressed="false">Causal Inference</button><button class="filter l-data-sci" type="button" data-filter="data-sci" aria-pressed="false">Data Science</button><button class="filter l-mlops" type="button" data-filter="mlops" aria-pressed="false">MLOps</button><button class="filter l-api" type="button" data-filter="api" aria-pressed="false">API</button><button class="filter l-simulation" type="button" data-filter="simulation" aria-pressed="false">Simulation</button><button class="filter l-time-series" type="button" data-filter="time-series" aria-pressed="false">Time Series</button><button class="filter l-fraud" type="button" data-filter="fraud" aria-pressed="false">Fraud</button><button class="filter l-tutorial" type="button" data-filter="tutorial" aria-pressed="false">Tutorial</button></div>
+    <p class="lit" id="lit" role="status"></p>
+  </div>
+  <div class="building">
+    <div class="roof" aria-hidden="true"></div>
+    <ul class="rooms">
+      <li class="room" id="fraud" data-labels="fraud ml-eng data-eng mlops simulation">
+        <div class="art art-room-fraud" style="--w:116;--h:64;--n:4" aria-hidden="true"></div>
+        <div class="room-text">
+          <h3>Which payments should an analyst see first?</h3>
+          <p class="room-name">Real-Time Fraud Prevention System</p>
+          <p>Out of 46,000 simulated payments a day, the system raises 165 alerts and finds 79% of the fraud.</p>
+          <ul class="chips" aria-label="Subjects"><li class="chip l-fraud">Fraud</li><li class="chip l-ml-eng">ML Eng</li><li class="chip l-data-eng">Data Eng</li><li class="chip l-mlops">MLOps</li><li class="chip l-simulation">Simulation</li></ul>
+          <div class="room-actions"><button class="btn small" type="button" data-open="fraud"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Pull a cable</button><ul class="plain-links"><li><a href="https://github.com/jospablo777/fraud_prevention_mage" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Real-Time Fraud Prevention System (opens in a new tab)">GitHub</a></li></ul></div>
+        </div>
+      </li>
+      <li class="room" id="orus" data-labels="simulation stats data-sci time-series">
+        <div class="art art-room-orus" style="--w:116;--h:64;--n:4" aria-hidden="true"></div>
+        <div class="room-text">
+          <h3>How many people should serve beer at a festival?</h3>
+          <p class="room-name">Cerveza sin filas en Orus Fest</p>
+          <p>In 2026 the line took over 40 minutes. In the simulation, a bigger crew brings it to 3.</p>
+          <ul class="chips" aria-label="Subjects"><li class="chip l-simulation">Simulation</li><li class="chip l-stats">Stats</li><li class="chip l-data-sci">Data Science</li><li class="chip l-time-series">Time Series</li></ul>
+          <div class="room-actions"><button class="btn small" type="button" data-open="orus"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Open the bar</button><ul class="plain-links"><li><a href="https://jospablo777.github.io/orus_fest_beer_sales_simulation/en.html" target="_blank" rel="noopener noreferrer" aria-label="Report: Cerveza sin filas en Orus Fest (opens in a new tab)">Report</a></li><li><a href="https://github.com/jospablo777/orus_fest_beer_sales_simulation" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Cerveza sin filas en Orus Fest (opens in a new tab)">GitHub</a></li></ul></div>
+        </div>
+      </li>
+      <li class="room" id="iowa" data-labels="data-sci stats causal time-series tutorial">
+        <div class="art art-room-iowa" style="--w:116;--h:64;--n:4" aria-hidden="true"></div>
+        <div class="room-text">
+          <h3>How much alcohol did the pandemic add in Iowa?</h3>
+          <p class="room-name">Iowa Liquor Sales Analysis</p>
+          <p>In the first year, the stores bought 7.5% more alcohol than in the forecast without a pandemic.</p>
+          <ul class="chips" aria-label="Subjects"><li class="chip l-data-sci">Data Science</li><li class="chip l-stats">Stats</li><li class="chip l-causal">Causal Inference</li><li class="chip l-time-series">Time Series</li><li class="chip l-tutorial">Tutorial</li></ul>
+          <div class="room-actions"><button class="btn small" type="button" data-open="iowa"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Fill the bottles</button><ul class="plain-links"><li><a href="https://jospablo777.github.io/iowa_liquor_sales_analysis/iowa_liquor_analysis.html" target="_blank" rel="noopener noreferrer" aria-label="Article: Iowa Liquor Sales Analysis (opens in a new tab)">Article</a></li><li><a href="https://github.com/jospablo777/iowa_liquor_sales_analysis" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Iowa Liquor Sales Analysis (opens in a new tab)">GitHub</a></li></ul></div>
+        </div>
+      </li>
+      <li class="room" id="pipeline" data-labels="data-eng data-sci time-series tutorial">
+        <div class="art art-room-pipeline" style="--w:116;--h:64;--n:4" aria-hidden="true"></div>
+        <div class="room-text">
+          <h3>How much memory does a data pipeline need?</h3>
+          <p class="room-name">High-Performance Analytics Pipeline</p>
+          <p>The original needed 36 GB of RAM for five years of sales. The new ones, in Python and in Rust, need around 1 GB.</p>
+          <ul class="chips" aria-label="Subjects"><li class="chip l-data-eng">Data Eng</li><li class="chip l-data-sci">Data Science</li><li class="chip l-time-series">Time Series</li><li class="chip l-tutorial">Tutorial</li></ul>
+          <div class="room-actions"><button class="btn small" type="button" data-open="pipeline"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Choose a computer</button><ul class="plain-links"><li><a href="https://jospablo777.github.io/mage_duckdb_pipeline/data_pipeline_mage.html" target="_blank" rel="noopener noreferrer" aria-label="Article: High-Performance Analytics Pipeline (opens in a new tab)">Article</a></li><li><a href="https://github.com/jospablo777/mage_duckdb_pipeline" target="_blank" rel="noopener noreferrer" aria-label="GitHub: High-Performance Analytics Pipeline (opens in a new tab)">GitHub</a></li></ul></div>
+        </div>
+      </li>
+      <li class="room" id="feature" data-labels="mlops data-eng ml-eng time-series tutorial">
+        <div class="art art-room-feature" style="--w:116;--h:64;--n:4" aria-hidden="true"></div>
+        <div class="room-text">
+          <h3>What did the model know that day?</h3>
+          <p class="room-name">Time-Series Feature Store (MageML + Feast)</p>
+          <p>With the wrong dates, the model seems to miss 1.4 of each 100 bottles. In real use it misses 18.6.</p>
+          <ul class="chips" aria-label="Subjects"><li class="chip l-mlops">MLOps</li><li class="chip l-data-eng">Data Eng</li><li class="chip l-ml-eng">ML Eng</li><li class="chip l-time-series">Time Series</li><li class="chip l-tutorial">Tutorial</li></ul>
+          <div class="room-actions"><button class="btn small" type="button" data-open="feature"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Choose a box</button><ul class="plain-links"><li><a href="https://jospablo777.github.io/time_series_feature_store/tutorial.html" target="_blank" rel="noopener noreferrer" aria-label="Tutorial: Time-Series Feature Store (MageML + Feast) (opens in a new tab)">Tutorial</a></li><li><a href="https://github.com/jospablo777/time_series_feature_store" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Time-Series Feature Store (MageML + Feast) (opens in a new tab)">GitHub</a></li></ul></div>
+        </div>
+      </li>
+      <li class="room" id="api" data-labels="ml-eng mlops api tutorial">
+        <div class="art art-room-api" style="--w:116;--h:64;--n:4" aria-hidden="true"></div>
+        <div class="room-text">
+          <h3>How many bikes will the city rent at 8:00?</h3>
+          <p class="room-name">ML Model API Microservice</p>
+          <p>With hours chosen at random, the first model seemed to miss by 63 bikes. With future months it missed by 128. The new one misses by 62.</p>
+          <ul class="chips" aria-label="Subjects"><li class="chip l-ml-eng">ML Eng</li><li class="chip l-mlops">MLOps</li><li class="chip l-api">API</li><li class="chip l-tutorial">Tutorial</li></ul>
+          <div class="room-actions"><button class="btn small" type="button" data-open="api"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Build the tower</button><ul class="plain-links"><li><a href="https://jospablo777.github.io/ml_model_api/bikesharing_api.html" target="_blank" rel="noopener noreferrer" aria-label="Article: ML Model API Microservice (opens in a new tab)">Article</a></li><li><a href="https://github.com/jospablo777/ml_model_api" target="_blank" rel="noopener noreferrer" aria-label="GitHub: ML Model API Microservice (opens in a new tab)">GitHub</a></li></ul></div>
+        </div>
+      </li>
+      <li class="room" id="best2" data-labels="stats data-sci">
+        <div class="art art-room-best2" style="--w:116;--h:64;--n:4" aria-hidden="true"></div>
+        <div class="room-text">
+          <h3>How different are two groups?</h3>
+          <p class="room-name">best2, an R package</p>
+          <p>A large p-value can’t show that two groups are practically equal, and best2 can.</p>
+          <ul class="chips" aria-label="Subjects"><li class="chip l-stats">Stats</li><li class="chip l-data-sci">Data Science</li></ul>
+          <div class="room-actions"><button class="btn small" type="button" data-open="best2"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Move the line</button><ul class="plain-links"><li><a href="https://jospablo777.github.io/best2/" target="_blank" rel="noopener noreferrer" aria-label="Documentation: best2, an R package (opens in a new tab)">Documentation</a></li><li><a href="https://github.com/jospablo777/best2" target="_blank" rel="noopener noreferrer" aria-label="GitHub: best2, an R package (opens in a new tab)">GitHub</a></li></ul></div>
+        </div>
+      </li>
+      <li class="room" id="mage" data-labels="mlops data-eng ml-eng">
+        <div class="art art-room-mage" style="--w:116;--h:64;--n:4" aria-hidden="true"></div>
+        <div class="room-text">
+          <h3>What does a pipeline tool need for machine learning?</h3>
+          <p class="room-name">MageML, a fork of Mage</p>
+          <p>Python, SQL, R and Rust in the same pipeline, data contracts, and release checks for the models. My team at IBM runs it in production.</p>
+          <ul class="chips" aria-label="Subjects"><li class="chip l-mlops">MLOps</li><li class="chip l-data-eng">Data Eng</li><li class="chip l-ml-eng">ML Eng</li></ul>
+          <div class="room-actions"><button class="btn small" type="button" data-open="mage"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Break the pipeline</button><ul class="plain-links"><li><a href="https://github.com/jospablo777/mage-ml/tree/master/docs-md" target="_blank" rel="noopener noreferrer" aria-label="Documentation: MageML, a fork of Mage (opens in a new tab)">Documentation</a></li><li><a href="https://github.com/jospablo777/mage-ml" target="_blank" rel="noopener noreferrer" aria-label="GitHub: MageML, a fork of Mage (opens in a new tab)">GitHub</a></li></ul></div>
+        </div>
+      </li>
+      <li class="room" id="talks" data-labels="fraud ml-eng mlops time-series tutorial">
+        <div class="art art-room-talks" style="--w:116;--h:64;--n:4" aria-hidden="true"></div>
+        <div class="room-text">
+          <h3>Who should decide, the model or the analyst?</h3>
+          <p class="room-name">Talks and workshops</p>
+          <p>I present my fraud prevention and MLOps work at conferences around Latin America: Nerdearla 2026 in Chile and DataDay 2025 in Mexico.</p>
+          <ul class="chips" aria-label="Subjects"><li class="chip l-fraud">Fraud</li><li class="chip l-ml-eng">ML Eng</li><li class="chip l-mlops">MLOps</li><li class="chip l-time-series">Time Series</li><li class="chip l-tutorial">Tutorial</li></ul>
+          <div class="room-actions"><a class="btn small quiet" href="#writing">See the talks</a><ul class="plain-links"><li><a href="https://nerdearla.com/nerdflix/tHTcBGFZgZ4/" target="_blank" rel="noopener noreferrer">Video in Spanish</a></li><li><a href="https://jospablo777.github.io/fraud_ml_design_pattern/technical_article.html" target="_blank" rel="noopener noreferrer">Article</a></li></ul></div>
+        </div>
+      </li>
+    </ul>
+    <div class="ground"><button class="bed" type="button" aria-label="Wake up Little Mai"></button><div class="bone-row" aria-hidden="true"></div></div>
+  </div>
+  <p class="wrap ground-note">Little Mai supervises the projects. Play in a room and she gets a bone. You can also wake her up.</p>
+</section>
+
+<!-- 5. The tools -->
+<section class="tools" id="tools">
+  <div class="wrap">
+    <h2>These are the tools I use most</h2>
+    <dl>
+      <div style="--i:0"><dt>Languages</dt><dd>Python, R (tidyverse), SQL, Bash</dd></div>
+      <div style="--i:1"><dt>Machine learning</dt><dd>CatBoost, scikit-learn, PyTorch, sktime, interpretable ML, human-in-the-loop design</dd></div>
+      <div style="--i:2"><dt>MLOps and platform</dt><dd>Mage, MLflow, Feast, FastAPI, Docker, Kubernetes, GitHub Actions, IBM Cloud, AWS</dd></div>
+      <div style="--i:3"><dt>Data platforms</dt><dd>DuckDB, ClickHouse, PostgreSQL, Kafka, Polars, pandas, data modeling</dd></div>
+      <div style="--i:4"><dt>Statistics</dt><dd>Bayesian data analysis, causal inference, experimental design, A/B testing, agent-based models</dd></div>
+      <div style="--i:5"><dt>Fraud and risk</dt><dd>Fraud detection, risk scoring, real-time detection, decision support for analysts, case triage</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 6. What I share -->
+<section class="writing" id="writing">
+  <div class="wrap">
+    <h2>I share what I learn</h2>
+    <div class="shelf">
+      <section aria-labelledby="t-talks">
+        <h3 id="t-talks"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg> Talks</h3>
+        <ul>
+          <li>
+            <h4><a href="https://nerdearla.com/nerdflix/tHTcBGFZgZ4/" target="_blank" rel="noopener noreferrer">Fraud Prevention, ML &amp; Human-in-the-Loop Design</a></h4>
+            <p class="meta">Talk at Nerdearla 2026, Santiago, Chile. 25 minutes, in Spanish.</p>
+            <p>A fraud team has rules, a model and some analysts, and each of the three fails in its own way. I present a design pattern that joins them.</p>
+            <p class="more"><a href="https://github.com/jospablo777/fraud_ml_design_pattern" target="_blank" rel="noopener noreferrer">Slides and code</a> <a href="https://nerdearla.com/chile/schedule/prevencion-de-fraude-machine-learning-y-patrones-de-diseno-manten-a-tus-analistas-en-el-loop/" target="_blank" rel="noopener noreferrer">Session page</a></p>
+          </li>
+          <li>
+            <h4><a href="https://github.com/jospablo777/time_series_feature_store" target="_blank" rel="noopener noreferrer">Feature Store for Time-Series Forecasting</a></h4>
+            <p class="meta">Workshop at DataDay 2025, Monterrey, Mexico.</p>
+            <p>A hands-on workshop where we build a feature store for multi-series forecasting on Iowa Liquor Sales data.</p>
+            <p class="more"><a href="https://sg.com.mx/dataday/sessions/2025mty/construccion-de-un-feature-store-para-series-de-tiempo-con-mage-y-feast/" target="_blank" rel="noopener noreferrer">Talk page</a></p>
+          </li>
         </ul>
-        <div class="timeline-tech">
-          <span class="tech-tag">Python</span><span class="tech-tag">MLflow</span><span class="tech-tag">Docker</span><span class="tech-tag">Kubernetes</span><span class="tech-tag">Feast</span>
-        </div>
-      </div>
-    </li>
-
-    <li class="timeline-item">
-      <div class="timeline-date">2023 - 2024</div>
-      <div class="timeline-body">
-        <h3 class="timeline-role">Assistant Director, Data Scientist</h3>
-        <div class="timeline-org">Moody's Analytics &middot; Predictive Analytics Chapter</div>
-        <p class="timeline-desc">
-          The Predictive Analytics Chapter focuses on modeling, statistical analysis, experimentation, and process automation, over large databases of climate and public financial data. We worked mostly in R, Python, and the AWS ecosystem.
-        </p>
-        <ul class="timeline-wins">
-          <li>Parallelized our code and made it run up to 30x faster.</li>
-          <li>Experimented with several models for risk assessment and time series, and automated report generation for our customers.</li>
+      </section>
+      <section aria-labelledby="t-articles">
+        <h3 id="t-articles"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg> Articles</h3>
+        <ul>
+          <li>
+            <h4><a href="https://jospablo777.github.io/fraud_ml_design_pattern/technical_article.html" target="_blank" rel="noopener noreferrer">Designing fraud-prevention systems that keep analysts in the loop</a></h4>
+            <p class="meta">Updated in December 2026. It extends my talk at Nerdearla Chile.</p>
+            <p>How to get the thresholds from your costs, what to do when the queue is full or the score is late, and how many automatic cases to check.</p>
+            <p class="more"><a href="https://github.com/jospablo777/fraud_ml_design_pattern/blob/main/docs/technical_article.pdf" target="_blank" rel="noopener noreferrer">PDF, 36 pages</a></p>
+          </li>
+          <li>
+            <h4><a href="https://jospablo777.github.io/mage_duckdb_pipeline/data_pipeline_mage.html" target="_blank" rel="noopener noreferrer">Building a data pipeline with MageML, Polars, and DuckDB</a></h4>
+            <p class="meta">Updated in December 2026. Python, Rust, R.</p>
+            <p>How to take 35.5 million rows from the Iowa Data Hub to Parquet files on your computer, and query them with DuckDB.</p>
+          </li>
+          <li>
+            <h4><a href="https://jospablo777.github.io/ml_model_api/bikesharing_api.html" target="_blank" rel="noopener noreferrer">Exposing an ML model through an API</a></h4>
+            <p class="meta">Updated in December 2026. FastAPI, CatBoost, Docker.</p>
+            <p>Software engineering and MLOps for data scientists, applied end to end to a real model service.</p>
+          </li>
+          <li>
+            <h4><a href="https://jospablo777.github.io/time_series_feature_store/tutorial.html" target="_blank" rel="noopener noreferrer">A feature store for time-series forecasting</a></h4>
+            <p class="meta">Updated in December 2026. MageML, Feast, DuckDB.</p>
+            <p>Features with the right dates, four pipelines, and a model that has to pass the release rules.</p>
+          </li>
         </ul>
-        <div class="timeline-tech">
-          <span class="tech-tag">R</span><span class="tech-tag">Python</span><span class="tech-tag">AWS</span><span class="tech-tag">Time Series</span>
-        </div>
-      </div>
-    </li>
-
-    <li class="timeline-item">
-      <div class="timeline-date">2021 - 2023</div>
-      <div class="timeline-body">
-        <h3 class="timeline-role">Security Data Analyst</h3>
-        <div class="timeline-org">Arkose Labs &middot; Customer Success Chapter</div>
-        <p class="timeline-desc">
-          I protected our customers from cyberattacks. I found attack patterns in real time to identify, describe, and stop them, then met with the customers to present the findings and explain how we handled their fraudulent traffic.
-        </p>
-        <ul class="timeline-wins">
-          <li>Automated some of our most common investigation tasks.</li>
-          <li>Our team was awarded internally several times for this work.</li>
+      </section>
+      <section aria-labelledby="papers">
+        <h3 id="papers"><span class="roost" aria-hidden="true"></span> Papers</h3>
+        <ul>
+          <li>
+            <h4><a href="https://doi.org/10.24072/pcjournal.350" target="_blank" rel="noopener noreferrer">Consistent individual positions within roosts in Spix’s disc-winged bats</a></h4>
+            <p class="meta">Giacomini, G., Chaves-Ramírez, S., Hernández-Pinsón, H.A., <strong>Barrantes, J.P.</strong>, &amp; Chaverri, G. <em>Peer Community Journal</em>, 2023, 3: e115.</p>
+            <p>These bats change their roost every day, and each one still takes a predictable place in the line inside the rolled leaf.</p>
+          </li>
+          <li>
+            <h4><a href="https://doi.org/10.1242/jeb.244267" target="_blank" rel="noopener noreferrer">Landing manoeuvres predict roost-site preferences in bats</a></h4>
+            <p class="meta">Chaverri, G., Araya-Salas, M., <strong>Barrantes, J.P.</strong>, Uribe-Etxebarria, T., Peña-Acuña, M., Varela, A.L., &amp; Aihartza, J. <em>Journal of Experimental Biology</em>, 2022, 225(21): jeb244267.</p>
+            <p>The bats prefer the plant whose rolled leaves have the longer tip, and they land in a more consistent way on them.</p>
+          </li>
+          <li>
+            <h4><a href="https://doi.org/10.1242/jeb.204024" target="_blank" rel="noopener noreferrer">Specialized landing maneuvers in Spix’s disk-winged bats reveal linkage between roosting ecology and landing biomechanics</a></h4>
+            <p class="meta">Boerma, D., <strong>Barrantes, J.P.</strong>, Chung, C., Chaverri, G., &amp; Swartz, S. <em>Journal of Experimental Biology</em>, 2019, 222(20): jeb204024.</p>
+            <p>High-speed videography and biomechanical analysis of landing behavior.</p>
+          </li>
         </ul>
-        <div class="timeline-tech">
-          <span class="tech-tag">AWS</span><span class="tech-tag">Python</span><span class="tech-tag">SQL</span><span class="tech-tag">Statistical Inference</span>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- 7. The interview -->
+<section class="ask" id="ask" aria-labelledby="ask-title">
+  <div class="wrap">
+    <h2 id="ask-title">Now it is your turn to ask</h2>
+    <p class="sub">Choose a question for the interview, or click on an object of the room.</p>
+    <div class="win interview">
+      <div class="office" aria-hidden="true"><div class="office-in">
+        <div class="office-jose"></div><div class="office-cup"></div><div class="office-mai"></div><span class="spot" data-ask="laptop" style="left:22.778%;top:52.500%;width:17.778%;height:22.500%"></span><span class="spot" data-ask="trophy" style="left:86.667%;top:27.500%;width:10.556%;height:22.500%"></span><span class="spot" data-ask="board" style="left:80.556%;top:3.750%;width:17.222%;height:23.750%"></span><span class="spot" data-ask="exam" style="left:63.333%;top:52.500%;width:11.111%;height:23.750%"></span><span class="spot" data-ask="microscope" style="left:62.222%;top:25.000%;width:10.000%;height:25.000%"></span><span class="spot" data-ask="diploma" style="left:62.222%;top:2.500%;width:15.000%;height:22.500%"></span><span class="spot" data-ask="clock" style="left:31.111%;top:7.500%;width:11.667%;height:31.250%"></span><span class="spot" data-ask="camera" style="left:73.889%;top:32.500%;width:11.667%;height:17.500%"></span><span class="spot" data-ask="mai" style="left:2.778%;top:51.250%;width:17.778%;height:21.250%"></span>
+      </div></div>
+      <div class="said" id="said" role="status">
+        <p class="who">José</p>
+        <p class="line">Hello! Ask me what you would ask in an interview.</p>
+      </div>
+      <ol class="asks">
+        <li><button class="ask-btn" type="button" data-ask="laptop">What do you do on a normal day?</button><p class="reply">I develop the models, but most of my time goes into the infrastructure that trains, deploys, monitors, and retrains them. I work every day with fraud analysts, software and DevOps engineers, and business stakeholders.</p></li>
+        <li><button class="ask-btn" type="button" data-ask="trophy">What results can you show?</button><p class="reply">At IBM, every fraud case now has a score and the team reacts faster. That work earned me the IBM Entrepreneur Award 2026. At Moody’s Analytics, I made our code run up to 30x faster. At BAC Credomatic, our own dashboards saved budget on licenses.</p></li>
+        <li><button class="ask-btn" type="button" data-ask="board">Have you led or taught people?</button><p class="reply">Yes. At IBM I mentor and lead the junior developers in data science, MLOps, and platform work. Before that, I taught biology to more than 900 university students.</p></li>
+        <li><button class="ask-btn" type="button" data-ask="exam">How do you know that a model is ready?</button><p class="reply">It has to pass an exam with future data. In <a href="#api">my bike rental project</a>, the first model seemed to miss by 63 bikes, and with future months it missed by 128. The new one had to beat a simple table before it could answer a request.</p></li>
+        <li><button class="ask-btn" type="button" data-ask="microscope">How did a biologist get here?</button><p class="reply">I taught biology at the Universidad de Costa Rica and published <a href="#papers">three papers</a> about bats. In 2019 I trained in machine learning and deep learning at Ulm University, in Germany. In 2020 I started as a data scientist at BAC Credomatic, and fraud prevention was one of my areas.</p></li>
+        <li><button class="ask-btn" type="button" data-ask="diploma">What are you studying now?</button><p class="reply">An M.Sc. in Computer Science at the Universidad de Costa Rica. I am in the thesis stage, and the subject is the software architecture of systems with machine learning.</p></li>
+        <li><button class="ask-btn" type="button" data-ask="clock">Where do you work from?</button><p class="reply">From Costa Rica (UTC−6), so my hours overlap with the US. I speak English and Spanish, and I have worked in cross-cultural teams.</p></li>
+        <li><button class="ask-btn" type="button" data-ask="camera">What do you do when you don’t work?</button><p class="reply">I enjoy photography, reading, hiking, and tea.</p></li>
+        <li><button class="ask-btn" type="button" data-ask="mai">Who is the dog?</button><p class="reply">That is Little Mai, the home office manager. She is small, blonde, and scruffy, and she is a big fan of John Kruschke.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 8. The end of the night -->
+<section class="contact flip" id="contact">
+  <div class="sunrise" aria-hidden="true"></div>
+  <div class="dawn">
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Write to me</h2>
+        <p class="lead">I am open to collaborations and interesting problems. I also like tea, coffee, and wine.</p>
+        <p>I am based in Costa Rica (UTC−6), so my hours overlap with the US. I read every message, and I reply to the ones that are not mass mailings.</p>
+        <p class="cta"><a class="btn" id="mail" href="https://www.linkedin.com/in/jose-barrantes/"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> Email me</a> <a class="btn quiet" href="https://www.linkedin.com/in/jose-barrantes/" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</a> <a class="btn quiet" href="https://github.com/jospablo777" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a></p>
+        <div class="played" id="played" hidden>
+          <h3>What you did here</h3>
+          <ul></ul>
+          <p><a class="btn small quiet" id="mail-results" href="#contact">Send me your results</a></p>
         </div>
       </div>
-    </li>
-
-    <li class="timeline-item">
-      <div class="timeline-date">2020 - 2021</div>
-      <div class="timeline-body">
-        <h3 class="timeline-role">Data Scientist</h3>
-        <div class="timeline-org">BAC Credomatic &middot; Fintech Chapter</div>
-        <p class="timeline-desc">
-          I was the lead scientist for Kash App, the BAC-backed app to move money across Central America, and I ran projects end to end. I pulled data from the data lake, wrangled it, engineered features, built models, and presented the findings. Then I worked with management, product owners, and project managers to turn the findings into decisions.
-        </p>
-        <ul class="timeline-wins">
-          <li>Developed and deployed more than 50 projects for the Marketing, UX, Fraud Prevention, and Compliance chapters.</li>
-          <li>Saved budget on license costs by designing and implementing our own R Shiny dashboards.</li>
-        </ul>
-        <div class="timeline-tech">
-          <span class="tech-tag">R Shiny</span><span class="tech-tag">Python</span><span class="tech-tag">SQL</span><span class="tech-tag">AWS</span>
-        </div>
-      </div>
-    </li>
-
-    <li class="timeline-item">
-      <div class="timeline-date">2011 - 2018</div>
-      <div class="timeline-body">
-        <h3 class="timeline-role">Teaching Assistant, Biology</h3>
-        <div class="timeline-org">Universidad de Costa Rica</div>
-        <p class="timeline-desc">
-          I gave lectures, taught laboratory techniques, and evaluated students. I trained over 900 university students across biology courses.
-        </p>
-      </div>
-    </li>
-
-  </ol>
-
-  <p class="timeline-footnote">
-    My full history, references, and international experience are in the
-    <a href="JoseP_resume_2027.pdf" download>resume PDF</a>.
-  </p>
-</section>
-
-<!-- ── Talks ── -->
-<section id="talks">
-  <div class="section-header">
-    <div class="section-eyebrow">Speaking</div>
-    <h2 class="section-title">Talks &amp; Workshops</h2>
-    <p class="section-subtitle">I present my fraud prevention and MLOps work at conferences around Latin America.</p>
-  </div>
-
-  <div class="projects-grid">
-
-    <div class="project-card is-featured" style="--card-accent: var(--label-talk);">
-      <div class="featured-flag">Featured</div>
-      <div class="talk-badge">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-        Conference Talk
-      </div>
-      <h3 class="card-title">Fraud Prevention, ML &amp; Human-in-the-Loop Design</h3>
-      <div class="card-year">2026 &middot; Nerdearla &middot; Santiago, Chile 🇨🇱 &middot; 25 min &middot; Spanish</div>
-      <p class="card-description">
-        Most fraud systems are built to take the analyst out of the loop. I propose a design where the model ranks the review queue for the analyst, and each analyst decision goes back into training as a label.
-      </p>
-      <p class="card-outcome">
-        <span>Why it matters</span> This is how I work every day, written up as a design pattern for a regional audience of practitioners. The talk covers where full automation fails in fraud prevention, what the pattern looks like as an architecture, and how to measure whether keeping humans in the loop pays off.
-      </p>
-      <div class="card-tech">
-        <span class="tech-tag">Fraud Prevention</span>
-        <span class="tech-tag">ML-enabled Systems</span>
-        <span class="tech-tag">Software Architecture</span>
-        <span class="tech-tag">Design Patterns</span>
-        <span class="tech-tag">Human-in-the-Loop</span>
-      </div>
-      <div class="card-links-row">
-        <a href="https://nerdearla.com/nerdflix/tHTcBGFZgZ4/" target="_blank" rel="noopener noreferrer" class="card-link card-link-primary">
-          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-play"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-          Watch the talk
-        </a>
-        <a href="https://github.com/jospablo777/fraud_ml_design_pattern" target="_blank" rel="noopener noreferrer" class="card-link">
-          Slides &amp; materials
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a href="https://nerdearla.com/chile/schedule/prevencion-de-fraude-machine-learning-y-patrones-de-diseno-manten-a-tus-analistas-en-el-loop/" target="_blank" rel="noopener noreferrer" class="card-link">
-          Session page
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
+      <figure class="win photo">
+        <div class="bar"><span>little-mai.jpg</span></div>
+        <img src="img/little-mai.jpg" width="703" height="900" alt="Little Mai, a small blonde dog, next to the book Doing Bayesian Data Analysis" loading="lazy" decoding="async">
+        <figcaption>Little Mai, home office manager.</figcaption>
+      </figure>
     </div>
-
-    <div class="project-card" style="--card-accent: var(--label-talk); animation-delay: 0.1s;">
-      <div class="talk-badge">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-        Workshop
-      </div>
-      <h3 class="card-title">Feature Store for Time-Series Forecasting</h3>
-      <div class="card-year">2025 · DataDay · Monterrey, Mexico 🇲🇽</div>
-      <p class="card-description">
-        A hands-on workshop where we build a feature store for multi-series forecasting on Iowa Liquor Sales data. It covers ETL pipelines in Mage, feature definitions and point-in-time correct training datasets in Feast, DuckDB as the offline store, and online materialization to SQLite for serving.
-      </p>
-      <div class="card-tech">
-        <span class="tech-tag">MLOps</span>
-        <span class="tech-tag">Feature Store</span>
-        <span class="tech-tag">Feast</span>
-        <span class="tech-tag">Mage</span>
-        <span class="tech-tag">DuckDB</span>
-        <span class="tech-tag">Time-Series Forecasting</span>
-      </div>
-      <div class="card-links-row">
-        <a href="https://github.com/jospablo777/time_series_feature_store" target="_blank" rel="noopener noreferrer" class="card-link">
-          Workshop Materials
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a href="https://sg.com.mx/dataday/sessions/2025mty/construccion-de-un-feature-store-para-series-de-tiempo-con-mage-y-feast/" target="_blank" rel="noopener noreferrer" class="card-link">
-          Talk Page
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-    </div>
-
+    <div class="goodbye" aria-hidden="true"><div class="jose jose-wave"></div><div class="pup" data-mood="happy"></div><div class="heap"></div></div>
   </div>
 </section>
-
-<!-- ── Projects ── -->
-<section id="projects">
-  <div class="section-header">
-    <div class="section-eyebrow">Portfolio</div>
-    <h2 class="section-title">Selected Projects</h2>
-    <p class="section-subtitle">Open source work in ML engineering, data science, statistics, and simulation.</p>
-  </div>
-
-  <div class="filter-bar" role="group" aria-label="Filter projects by topic">
-    <span class="filter-hint">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
-      Filter
-    </span>
-    <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
-    <button class="filter-btn" type="button" aria-pressed="false" data-filter="ml-eng" style="--active-color: var(--label-ml); --active-text: var(--label-ml-text);">ML Eng</button>
-    <button class="filter-btn" type="button" aria-pressed="false" data-filter="data-eng" style="--active-color: var(--label-data-eng); --active-text: var(--label-data-eng-text);">Data Eng</button>
-    <button class="filter-btn" type="button" aria-pressed="false" data-filter="stats" style="--active-color: var(--label-stats); --active-text: var(--label-stats-text);">Stats</button>
-    <button class="filter-btn" type="button" aria-pressed="false" data-filter="causal" style="--active-color: var(--label-causal); --active-text: var(--label-causal-text);">Causal Inference</button>
-    <button class="filter-btn" type="button" aria-pressed="false" data-filter="data-sci" style="--active-color: var(--label-data-sci); --active-text: var(--label-data-sci-text);">Data Science</button>
-    <button class="filter-btn" type="button" aria-pressed="false" data-filter="mlops" style="--active-color: var(--label-mlops); --active-text: var(--label-mlops-text);">MLOps</button>
-    <button class="filter-btn" type="button" aria-pressed="false" data-filter="api" style="--active-color: var(--label-api); --active-text: var(--label-api-text);">API</button>
-    <button class="filter-btn" type="button" aria-pressed="false" data-filter="simulation" style="--active-color: var(--label-sim); --active-text: var(--label-sim-text);">Simulation</button>
-    <button class="filter-btn" type="button" aria-pressed="false" data-filter="time-series" style="--active-color: var(--label-ts); --active-text: var(--label-ts-text);">Time Series</button>
-    <button class="filter-btn" type="button" aria-pressed="false" data-filter="fraud" style="--active-color: var(--label-fraud); --active-text: var(--label-fraud-text);">Fraud</button>
-    <button class="filter-btn" type="button" aria-pressed="false" data-filter="tutorial" style="--active-color: var(--label-tutorial); --active-text: var(--label-tutorial-text);">Tutorial</button>
-  </div>
-
-  <p class="filter-status" role="status" aria-live="polite"></p>
-
-  <div class="projects-grid" id="projectsGrid">
-
-    <!-- Orus Fest beer sales simulation -->
-    <div class="project-card" data-labels="simulation,stats,data-sci,time-series" style="--card-accent: var(--label-sim); animation-delay: 0.05s;">
-      <div class="card-labels">
-        <span class="card-label" style="--label-color: var(--label-sim-text);">Simulation</span>
-        <span class="card-label" style="--label-color: var(--label-stats-text);">Stats</span>
-        <span class="card-label" style="--label-color: var(--label-data-sci-text);">Data Science</span>
-        <span class="card-label" style="--label-color: var(--label-ts-text);">Time Series</span>
-      </div>
-      <h3 class="card-title" lang="es">Cerveza sin filas en Orus Fest</h3>
-      <div class="card-year">2026 &middot; Beer without the lines at Orus Fest &middot; Crowd management study &middot; Mexico City</div>
-      <p class="card-description">
-        An agent-based model of attendance and beer sales at Orus Fest, a music festival in Mexico City. At the 2026 edition, the line to exchange beer tickets at the bar took over 40 minutes between 18:00 and 20:00. The model is calibrated to what we saw that night with approximate Bayesian computation, then it reruns the night with other ways of selling and other crews. Every scenario uses the same random seed per night, so the difference from the 2026 setup is the effect of the change.
-      </p>
-      <p class="card-outcome"><span>Why it matters</span> In 2026 about 3 people served beer. In the simulation, 18 people on beer from 18:00 (12 at the bar and 6 on the floor) bring the wait to 4 minutes or less for 9 of 10 buyers, and about 3,300 more beers are sold per night. Orus Fest also supports a shelter for homeless dogs and cats.</p>
-      <div class="card-tech">
-        <span class="tech-tag">Agent-Based Model</span>
-        <span class="tech-tag">Crowd Management</span>
-        <span class="tech-tag">Approximate Bayesian Computation</span>
-        <span class="tech-tag">Kaplan-Meier</span>
-        <span class="tech-tag">Counterfactuals</span>
-        <span class="tech-tag">Python</span>
-        <span class="tech-tag">R</span>
-        <span class="tech-tag">Quarto</span>
-      </div>
-      <div class="card-links-row">
-        <a href="https://jospablo777.github.io/orus_fest_beer_sales_simulation/" target="_blank" rel="noopener noreferrer" class="card-link">
-          Read Report
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a href="https://jospablo777.github.io/orus_fest_beer_sales_simulation/en.html" target="_blank" rel="noopener noreferrer" class="card-link">
-          English Version
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a href="https://github.com/jospablo777/orus_fest_beer_sales_simulation" target="_blank" rel="noopener noreferrer" class="card-link">
-          GitHub
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-    </div>
-
-    <!-- Feature Store Workshop -->
-    <div class="project-card" data-labels="mlops,data-eng,ml-eng,time-series,tutorial" style="--card-accent: var(--label-mlops); animation-delay: 0.05s;">
-      <div class="card-labels">
-        <span class="card-label" style="--label-color: var(--label-mlops-text);">MLOps</span>
-        <span class="card-label" style="--label-color: var(--label-data-eng-text);">Data Eng</span>
-        <span class="card-label" style="--label-color: var(--label-ml-text);">ML Eng</span>
-        <span class="card-label" style="--label-color: var(--label-ts-text);">Time Series</span>
-        <span class="card-label" style="--label-color: var(--label-tutorial-text);">Tutorial</span>
-      </div>
-      <h3 class="card-title">Time-Series Feature Store (MageML + Feast)</h3>
-      <div class="card-year">Updated in December 2026 &middot; First presented at DataDay Monterrey 2025</div>
-      <p class="card-description">
-        A workshop to build a feature store for time-series forecasting. It turns 35.5 million liquor sales of Iowa into features, keeps them in Feast, and forecasts the bottles that each brand of stores will buy in the next eight weeks, by type of liquor. MageML runs the four pipelines, and a new model takes the place of the old one only if it passes the release rules. Everything runs on a laptop with less than 2 GB of RAM. You can follow it as a tutorial or as a presentation.
-      </p>
-      <p class="card-outcome"><span>Why it matters</span> A feature with the wrong date leaks the future into the training, and nothing fails when it happens. The tutorial repeats that mistake on purpose. In the notebook, the model seems to miss only 1.4 of each 100 bottles one week ahead, and when it has to forecast for real it misses 18.6. With the right dates it misses 13.6.</p>
-      <div class="card-tech">
-        <span class="tech-tag">Python</span>
-        <span class="tech-tag">MageML</span>
-        <span class="tech-tag">Feast</span>
-        <span class="tech-tag">DuckDB</span>
-        <span class="tech-tag">Polars</span>
-        <span class="tech-tag">LightGBM</span>
-        <span class="tech-tag">MLflow</span>
-        <span class="tech-tag">SQLite</span>
-        <span class="tech-tag">Forecasting</span>
-        <span class="tech-tag">Feature Store</span>
-      </div>
-      <div class="card-links-row">
-        <a href="https://jospablo777.github.io/time_series_feature_store/tutorial.html" target="_blank" rel="noopener noreferrer" class="card-link">
-          Read Tutorial
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a href="https://jospablo777.github.io/time_series_feature_store/" target="_blank" rel="noopener noreferrer" class="card-link">
-          Slides
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a href="https://github.com/jospablo777/time_series_feature_store" target="_blank" rel="noopener noreferrer" class="card-link">
-          GitHub
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a href="https://sg.com.mx/dataday/sessions/2025mty/construccion-de-un-feature-store-para-series-de-tiempo-con-mage-y-feast/" target="_blank" rel="noopener noreferrer" class="card-link">
-          Talk Page
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-    </div>
-
-    <!-- Data Pipeline -->
-    <div class="project-card" data-labels="data-eng,data-sci,time-series,tutorial" style="--card-accent: var(--label-data-eng); animation-delay: 0.1s;">
-      <div class="card-labels">
-        <span class="card-label" style="--label-color: var(--label-data-eng-text);">Data Eng</span>
-        <span class="card-label" style="--label-color: var(--label-data-sci-text);">Data Science</span>
-        <span class="card-label" style="--label-color: var(--label-ts-text);">Time Series</span>
-        <span class="card-label" style="--label-color: var(--label-tutorial-text);">Tutorial</span>
-      </div>
-      <h3 class="card-title">High-Performance Analytics Pipeline</h3>
-      <div class="card-year">Updated in December 2026 &middot; Python and Rust</div>
-      <p class="card-description">
-        A data pipeline that runs on your own computer. It takes 35.5 million rows of liquor sales from the API of the State of Iowa, transforms them with Polars, and stores them in monthly Parquet files that you can query with DuckDB. The same pipeline is written in Python and in Rust, so you can compare them block by block. The tutorial explains how to build it, and then uses the data for a map in R and a sales forecast in Python.
-      </p>
-      <p class="card-outcome"><span>Why it matters</span> With five years of sales (10.7 million rows), the original pipeline needed 36 GB of RAM. The new ones need around 1 GB, and they are ten times faster without counting the download. The complete data set runs on a laptop, with no cluster and no database server.</p>
-      <div class="card-tech">
-        <span class="tech-tag">MageML</span>
-        <span class="tech-tag">Polars</span>
-        <span class="tech-tag">DuckDB</span>
-        <span class="tech-tag">Parquet</span>
-        <span class="tech-tag">Python</span>
-        <span class="tech-tag">Rust</span>
-        <span class="tech-tag">R</span>
-        <span class="tech-tag">skforecast</span>
-        <span class="tech-tag">Forecasting</span>
-        <span class="tech-tag">Geospatial</span>
-      </div>
-      <div class="card-links-row">
-        <a href="https://jospablo777.github.io/mage_duckdb_pipeline/data_pipeline_mage.html" target="_blank" rel="noopener noreferrer" class="card-link">
-          Read Article
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a href="https://github.com/jospablo777/mage_duckdb_pipeline" target="_blank" rel="noopener noreferrer" class="card-link">
-          GitHub
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a href="https://github.com/jospablo777/mage_duckdb_pipeline/blob/main/benchmarks/README.md" target="_blank" rel="noopener noreferrer" class="card-link">
-          Benchmarks
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-    </div>
-
-    <!-- ML Model API -->
-    <div class="project-card" data-labels="ml-eng,mlops,api,tutorial" style="--card-accent: var(--label-ml); animation-delay: 0.15s;">
-      <div class="card-labels">
-        <span class="card-label" style="--label-color: var(--label-ml-text);">ML Eng</span>
-        <span class="card-label" style="--label-color: var(--label-mlops-text);">MLOps</span>
-        <span class="card-label" style="--label-color: var(--label-api-text);">API</span>
-        <span class="card-label" style="--label-color: var(--label-tutorial-text);">Tutorial</span>
-      </div>
-      <h3 class="card-title">ML Model API Microservice</h3>
-      <div class="card-year">Updated in December 2026 &middot; First published in 2024</div>
-      <p class="card-description">
-        A microservice that predicts bike rentals with a CatBoost model and explains each prediction in bikes. A new version of the model has to beat a simple table in an exam with future months before it answers requests. Pytest checks the API, the model and the data, and GitHub Actions publishes the Docker image for Intel and ARM. The tutorial explains each part, and has two tools to break a request and to ask the model without a server.
-      </p>
-      <p class="card-outcome"><span>Why it matters</span> With hours chosen at random, the first model seemed to miss by 63 bikes. With future months it missed by 128, more than a spreadsheet. The new one misses by 62. I also compared it with the 14 years of real trips that followed, and it needed a replacement after two months.</p>
-      <div class="card-tech">
-        <span class="tech-tag">FastAPI</span>
-        <span class="tech-tag">CatBoost</span>
-        <span class="tech-tag">Pydantic</span>
-        <span class="tech-tag">Polars</span>
-        <span class="tech-tag">Docker</span>
-        <span class="tech-tag">pytest</span>
-        <span class="tech-tag">GitHub Actions</span>
-        <span class="tech-tag">uv</span>
-      </div>
-      <div class="card-links-row">
-        <a href="https://jospablo777.github.io/ml_model_api/bikesharing_api.html" target="_blank" rel="noopener noreferrer" class="card-link">
-          Read Article
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a href="https://github.com/jospablo777/ml_model_api" target="_blank" rel="noopener noreferrer" class="card-link">
-          GitHub
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-    </div>
-
-    <!-- Iowa Liquor Sales -->
-    <div class="project-card" data-labels="data-sci,stats,causal,time-series,tutorial" style="--card-accent: var(--label-data-sci); animation-delay: 0.2s;">
-      <div class="card-labels">
-        <span class="card-label" style="--label-color: var(--label-data-sci-text);">Data Science</span>
-        <span class="card-label" style="--label-color: var(--label-stats-text);">Stats</span>
-        <span class="card-label" style="--label-color: var(--label-causal-text);">Causal Inference</span>
-        <span class="card-label" style="--label-color: var(--label-ts-text);">Time Series</span>
-        <span class="card-label" style="--label-color: var(--label-tutorial-text);">Tutorial</span>
-      </div>
-      <h3 class="card-title">Iowa Liquor Sales Analysis</h3>
-      <div class="card-year">Updated in December 2026 &middot; First published in 2024</div>
-      <p class="card-description">
-        An analysis of the liquor sales of Iowa, from 2012 to November 2026. It explores the time series with STL decomposition and an isolation forest, and compares the sales before and during the pandemic with best2. Then it asks how much of that change the pandemic caused, and if more products bring more sales. To answer, it uses causal diagrams (DAGs), a forecast of the world without a pandemic, placebo tests, and difference in differences. The article has eight charts that you can play with.
-      </p>
-      <p class="card-outcome"><span>Why it matters</span> Bottle sales were 14% higher during the pandemic than in the three years before, and a good part of that was growth that Iowa already had. Compared with the forecast without a pandemic, the stores bought 7.7% more alcohol in the first year (interval from 5.6 to 9.9%) and 5.3% more in the second. The effect of having more products depends on which months you compare, so the article plans an experiment to measure it.</p>
-      <div class="card-tech">
-        <span class="tech-tag">R</span>
-        <span class="tech-tag">Bayesian Inference</span>
-        <span class="tech-tag">Difference in Differences</span>
-        <span class="tech-tag">Counterfactuals</span>
-        <span class="tech-tag">STL Decomposition</span>
-        <span class="tech-tag">Anomaly Detection</span>
-        <span class="tech-tag">best2</span>
-        <span class="tech-tag">DuckDB</span>
-        <span class="tech-tag">Quarto</span>
-      </div>
-      <div class="card-links-row">
-        <a href="https://jospablo777.github.io/iowa_liquor_sales_analysis/iowa_liquor_analysis.html" target="_blank" rel="noopener noreferrer" class="card-link">
-          Read Article
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a href="https://github.com/jospablo777/iowa_liquor_sales_analysis" target="_blank" rel="noopener noreferrer" class="card-link">
-          GitHub
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-    </div>
-
-    <!-- Real-time Fraud Prevention -->
-    <div class="project-card" data-labels="ml-eng,data-eng,mlops,fraud,simulation" style="--card-accent: var(--label-ml); animation-delay: 0.25s;">
-      <div class="card-labels">
-        <span class="card-label" style="--label-color: var(--label-ml-text);">ML Eng</span>
-        <span class="card-label" style="--label-color: var(--label-data-eng-text);">Data Eng</span>
-        <span class="card-label" style="--label-color: var(--label-mlops-text);">MLOps</span>
-        <span class="card-label" style="--label-color: var(--label-fraud-text);">Fraud</span>
-        <span class="card-label" style="--label-color: var(--label-sim-text);">Simulation</span>
-      </div>
-      <h3 class="card-title">Real-Time Fraud Prevention System</h3>
-      <div class="card-year">2026 &middot; Version 2 &middot; Simulated bank with live card payments</div>
-      <p class="card-description">
-        A small version of the fraud system that a bank runs, to play with and to learn from. A simulated bank with 20,000 cards sends 46,000 payments a day to Kafka, and about 78 of them are fraud. MageML streams compare each payment with the past of its card and score it as it arrives. The scores go to a Delta table and the alerts to PostgreSQL. Analysts review the alerts in a Streamlit dashboard, and one command starts the whole system.
-      </p>
-      <p class="card-outcome"><span>Why it matters</span> Each alert shows its expected loss and the reasons behind the score, and the analyst decides. On 14 test days of simulated payments, the system finds 79% of the fraud with 165 alerts a day, and 36% of those alerts are right. The median time from a payment to its score is 41 ms. In the crash test I killed four containers one after the other, and no payment was lost or counted twice.</p>
-      <div class="card-tech">
-        <span class="tech-tag">Python</span>
-        <span class="tech-tag">Kafka</span>
-        <span class="tech-tag">Stream Processing</span>
-        <span class="tech-tag">MageML</span>
-        <span class="tech-tag">Explainable ML</span>
-        <span class="tech-tag">Delta Lake</span>
-        <span class="tech-tag">PostgreSQL</span>
-        <span class="tech-tag">FastAPI</span>
-        <span class="tech-tag">Streamlit</span>
-        <span class="tech-tag">Docker Compose</span>
-      </div>
-      <div class="card-links-row">
-        <a href="https://github.com/jospablo777/fraud_prevention_mage" target="_blank" rel="noopener noreferrer" class="card-link">
-          GitHub
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a href="https://github.com/jospablo777/fraud_prevention_mage/blob/main/docs/model-card.md" target="_blank" rel="noopener noreferrer" class="card-link">
-          Model Card
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a href="https://github.com/jospablo777/fraud_prevention_mage/blob/main/benchmarks/README.md" target="_blank" rel="noopener noreferrer" class="card-link">
-          Benchmarks
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ── Open Source Contribution ── -->
-<section id="open-source">
-  <div class="section-header">
-    <div class="section-eyebrow">Open source</div>
-    <h2 class="section-title">Open Source Contribution</h2>
-    <p class="section-subtitle">Open source software I maintain.</p>
-  </div>
-
-  <div class="projects-grid">
-
-    <!-- best2 -->
-    <div class="project-card is-featured" style="--card-accent: var(--label-stats-text); --badge-color: var(--label-stats-text);">
-      <div class="talk-badge">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19c5 0 5-13 10-13s5 13 10 13"/><path d="M2 21.5h20"/></svg>
-        R package &middot; MIT
-      </div>
-      <h3 class="card-title">best2</h3>
-      <div class="card-year">2026 &middot; Bayesian comparison of groups in R &middot; Successor to the BEST package</div>
-      <p class="card-description">
-        A Bayesian alternative for comparing groups, for when you are more interested in the magnitude of the effect than in a p-value. It works for scientific studies and A/B tests. best2 helps you evaluate, in probabilistic terms, how large the difference between groups is and whether it is large enough to matter. The model uses a t distribution for each group (Kruschke, 2013), so a few extreme values do not distort the result. There are also models for conversions, counts, skewed outcomes, and times to an event. For A/B tests, best2 checks the metric and the data before any effect is read, helps to plan the sample size and the interim looks, and helps to decide the test against a region of practical equivalence.
-      </p>
-      <p class="card-outcome">
-        <span>Why it matters</span> A large p-value can't show that two groups are practically equal, and best2 can. The original BEST package was archived on CRAN in 2023. best2 reproduces its posterior when the classic priors are requested, and it beats the original package in performance and inference speed. The methods were tested on thousands of simulated experiments with a known truth, to confirm their reliability.
-      </p>
-      <div class="card-tech">
-        <span class="tech-tag">Bayesian Analysis</span>
-        <span class="tech-tag">A/B Testing</span>
-        <span class="tech-tag">Data Analysis</span>
-        <span class="tech-tag">Software Engineering</span>
-        <span class="tech-tag">Experimental Design</span>
-        <span class="tech-tag">R</span>
-        <span class="tech-tag">Stan</span>
-        <span class="tech-tag">CUPED</span>
-      </div>
-      <div class="card-links-row">
-        <a href="https://jospablo777.github.io/best2/" target="_blank" rel="noopener noreferrer" class="card-link card-link-primary">
-          Documentation
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a href="https://github.com/jospablo777/best2" target="_blank" rel="noopener noreferrer" class="card-link">
-          GitHub
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a href="https://jospablo777.r-universe.dev/best2" target="_blank" rel="noopener noreferrer" class="card-link">
-          R-universe
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-    </div>
-
-    <!-- MageML -->
-    <div class="project-card is-featured" style="--card-accent: var(--label-ml); --badge-color: var(--label-ml-text);">
-      <div class="talk-badge">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="7" r="2.5"/><path d="M6 7.5v9"/><path d="M18 9.5c0 4-6 3.5-11 7.5"/></svg>
-        Fork of Mage &middot; Apache 2.0
-      </div>
-      <h3 class="card-title">MageML</h3>
-      <div class="card-year">2026 &middot; In production at IBM Fraud Prevention Engineering &middot; Based on Mage 0.9.79</div>
-      <p class="card-description">
-        A fork of the Mage pipeline platform, extended for ML engineering. Pipelines can mix Python, SQL, R, and Rust blocks. Rust blocks run on Polars, and consecutive Rust blocks compile into one program. R blocks share one session with a locked package environment. Any pipeline can be exported as a Docker image with an HTTP API, schedules, run history, and metrics, then deployed to Kubernetes, Cloud Run, Azure Container Apps, AWS ECS, or IBM Code Engine. The same services serve inference for scikit-learn, XGBoost, LightGBM, PyTorch, and ONNX models.
-      </p>
-      <p class="card-outcome">
-        <span>Why it matters</span> My team, Fraud Prevention Engineering at IBM, runs MageML in production on IBM Cloud. For ML work, it adds data contracts, run records, MLflow experiment tracking, model release checks, output monitoring, and a Feast client to Mage. The stack moves to Python 3.12, pandas 3, Polars 2, and NumPy 2, and MageML sends no usage statistics.
-      </p>
-      <div class="card-tech">
-        <span class="tech-tag">Python</span>
-        <span class="tech-tag">Rust</span>
-        <span class="tech-tag">R</span>
-        <span class="tech-tag">Polars</span>
-        <span class="tech-tag">Docker</span>
-        <span class="tech-tag">MLflow</span>
-        <span class="tech-tag">Feast</span>
-        <span class="tech-tag">Model Serving</span>
-      </div>
-      <div class="card-links-row">
-        <a href="https://github.com/jospablo777/mage-ml" target="_blank" rel="noopener noreferrer" class="card-link card-link-primary">
-          GitHub
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a href="https://github.com/jospablo777/mage-ml/tree/master/docs-md" target="_blank" rel="noopener noreferrer" class="card-link">
-          Documentation
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a href="https://github.com/mage-ai/mage-ai" target="_blank" rel="noopener noreferrer" class="card-link">
-          Upstream: Mage
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ── Writing & Publications ── -->
-<section id="writing">
-  <div class="section-header">
-    <div class="section-eyebrow">Writing</div>
-    <h2 class="section-title">Publications &amp; Articles</h2>
-    <p class="section-subtitle">Peer-reviewed research and long-form technical writing.</p>
-  </div>
-
-  <ul class="pub-list">
-
-    <li class="pub-item">
-      <div class="pub-kind pub-kind-paper">Peer-reviewed</div>
-      <div class="pub-body">
-        <h3 class="pub-title">Specialized landing maneuvers in Spix's disk-winged bats (<em>Thyroptera tricolor</em>) reveal linkage between roosting ecology and landing biomechanics</h3>
-        <div class="pub-meta">Boerma, D., <strong>Barrantes, J.P.</strong>, Chung, C., Chaverri, G., &amp; Swartz, S. &middot; <em>Journal of Experimental Biology</em> &middot; 2019 &middot; 222(20): jeb204024</div>
-        <p class="pub-desc">High-speed videography and biomechanical analysis of landing behavior. The results link the roost a bat uses to how it decelerates and attaches.</p>
-        <a href="https://doi.org/10.1242/jeb.204024" target="_blank" rel="noopener noreferrer" class="card-link">
-          Read paper
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-    </li>
-
-    <li class="pub-item">
-      <div class="pub-kind pub-kind-article">Tutorial</div>
-      <div class="pub-body">
-        <h3 class="pub-title">Building a data pipeline with MageML, Polars, and DuckDB</h3>
-        <div class="pub-meta">Updated in December 2026 &middot; Python, Rust, R</div>
-        <p class="pub-desc">How to take 35.5 million rows from the Iowa Data Hub to Parquet files on your computer, and query them with DuckDB. The pipeline is built in Python and in Rust.</p>
-        <a href="https://jospablo777.github.io/mage_duckdb_pipeline/data_pipeline_mage.html" target="_blank" rel="noopener noreferrer" class="card-link">
-          Read article
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-    </li>
-
-    <li class="pub-item">
-      <div class="pub-kind pub-kind-article">Tutorial</div>
-      <div class="pub-body">
-        <h3 class="pub-title">Exposing an ML model through an API</h3>
-        <div class="pub-meta">Updated in December 2026 &middot; FastAPI, CatBoost, Docker, GitHub Actions</div>
-        <p class="pub-desc">Software engineering and MLOps for data scientists, applied end to end to a real model service: contracts, tests, delivery, an honest exam, explanations and monitoring.</p>
-        <a href="https://jospablo777.github.io/ml_model_api/bikesharing_api.html" target="_blank" rel="noopener noreferrer" class="card-link">
-          Read article
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-    </li>
-
-  </ul>
-</section>
-
-<!-- ── Skills ── -->
-<section id="skills">
-  <div class="section-header">
-    <div class="section-eyebrow">Tools</div>
-    <h2 class="section-title">Skills &amp; Technologies</h2>
-    <p class="section-subtitle">The tools I use most. The projects above show them in use.</p>
-  </div>
-
-  <div class="skills-grid">
-
-    <div class="skills-group">
-      <div class="skills-group-title">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-        Languages
-      </div>
-      <div class="skills-mosaic">
-        <div class="skill-tile"><div class="skill-cat">Daily</div>Python</div>
-        <div class="skill-tile"><div class="skill-cat">Daily</div>R / Tidyverse</div>
-        <div class="skill-tile"><div class="skill-cat">Daily</div>SQL</div>
-        <div class="skill-tile"><div class="skill-cat">Shell</div>Bash / Zsh</div>
-      </div>
-    </div>
-
-    <div class="skills-group">
-      <div class="skills-group-title">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
-        Machine Learning
-      </div>
-      <div class="skills-mosaic">
-        <div class="skill-tile"><div class="skill-cat">Gradient boosting</div>CatBoost / Scikit-Learn</div>
-        <div class="skill-tile"><div class="skill-cat">Deep learning</div>PyTorch</div>
-        <div class="skill-tile"><div class="skill-cat">Forecasting</div>sktime / Time Series</div>
-        <div class="skill-tile"><div class="skill-cat">Evaluation</div>Validation &amp; Error Analysis</div>
-        <div class="skill-tile"><div class="skill-cat">Explainability</div>Interpretable ML</div>
-        <div class="skill-tile"><div class="skill-cat">Pattern</div>Human-in-the-Loop ML</div>
-      </div>
-    </div>
-
-    <div class="skills-group">
-      <div class="skills-group-title">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-        MLOps &amp; Platform
-      </div>
-      <div class="skills-mosaic">
-        <div class="skill-tile"><div class="skill-cat">Orchestration</div>Mage</div>
-        <div class="skill-tile"><div class="skill-cat">Registry</div>MLflow</div>
-        <div class="skill-tile"><div class="skill-cat">Feature store</div>Feast</div>
-        <div class="skill-tile"><div class="skill-cat">Serving</div>FastAPI</div>
-        <div class="skill-tile"><div class="skill-cat">Runtime</div>Docker / Kubernetes</div>
-        <div class="skill-tile"><div class="skill-cat">Automation</div>GitHub Actions</div>
-        <div class="skill-tile"><div class="skill-cat">Cloud</div>IBM Cloud / AWS</div>
-      </div>
-    </div>
-
-    <div class="skills-group">
-      <div class="skills-group-title">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-        Data Platforms
-      </div>
-      <div class="skills-mosaic">
-        <div class="skill-tile"><div class="skill-cat">OLAP</div>DuckDB / ClickHouse</div>
-        <div class="skill-tile"><div class="skill-cat">OLTP</div>PostgreSQL</div>
-        <div class="skill-tile"><div class="skill-cat">Streaming</div>Kafka</div>
-        <div class="skill-tile"><div class="skill-cat">Processing</div>Polars / Pandas</div>
-        <div class="skill-tile"><div class="skill-cat">Pipelines</div>ETL / ELT &amp; Data Modeling</div>
-      </div>
-    </div>
-
-    <div class="skills-group">
-      <div class="skills-group-title">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
-        Statistics
-      </div>
-      <div class="skills-mosaic">
-        <div class="skill-tile"><div class="skill-cat">Inference</div>Bayesian Data Analysis</div>
-        <div class="skill-tile"><div class="skill-cat">Inference</div>Causal Inference</div>
-        <div class="skill-tile"><div class="skill-cat">Design</div>Experimental Design &amp; A/B Testing</div>
-        <div class="skill-tile"><div class="skill-cat">Practice</div>Uncertainty Quantification</div>
-        <div class="skill-tile"><div class="skill-cat">Simulation</div>Agent-Based Models</div>
-        <div class="skill-tile"><div class="skill-cat">Communication</div>Visualization &amp; Storytelling</div>
-      </div>
-    </div>
-
-    <div class="skills-group">
-      <div class="skills-group-title">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        Fraud &amp; Risk
-      </div>
-      <div class="skills-mosaic">
-        <div class="skill-tile"><div class="skill-cat">Domain</div>Fraud Detection &amp; Analytics</div>
-        <div class="skill-tile"><div class="skill-cat">Domain</div>Risk Scoring</div>
-        <div class="skill-tile"><div class="skill-cat">Systems</div>Real-Time Detection</div>
-        <div class="skill-tile"><div class="skill-cat">Systems</div>Analyst Decision Support</div>
-        <div class="skill-tile"><div class="skill-cat">Ops</div>Case Prioritization &amp; Triage</div>
-      </div>
-    </div>
-
-  </div>
-
-  <p class="skills-domains">
-    <span>Domains worked in</span>
-    Fintech &amp; payments &middot; Cybersecurity &middot; Financial risk &middot; Retail &amp; marketing analytics &middot; Clinical data &middot; Computational biology
-  </p>
-</section>
-
-<!-- ── Contact ── -->
-<section id="contact">
-  <div class="section-header">
-    <div class="section-eyebrow">Contact</div>
-    <h2 class="section-title">Get in touch</h2>
-    <p class="section-subtitle">I am open to collaborations and interesting problems. I also like tea, coffee, and wine.</p>
-  </div>
-  <p class="contact-note">
-    I am based in Costa Rica (UTC&minus;6), so my hours overlap with the US. I read every message,
-    and I reply to the ones that are not mass mailings.
-  </p>
-  <div class="contact-actions">
-    <a id="emailCta" href="#" class="hero-cta hero-cta-sm">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-      Email Me
-    </a>
-    <a href="https://www.linkedin.com/in/jose-barrantes/" target="_blank" rel="noopener noreferrer" class="hero-cta hero-cta-ghost hero-cta-sm">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-      LinkedIn
-    </a>
-    <a href="https://github.com/jospablo777" target="_blank" rel="noopener noreferrer" class="hero-cta hero-cta-ghost hero-cta-sm">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
-      GitHub
-    </a>
-    <a href="JoseP_resume_2027.pdf" download class="hero-cta hero-cta-ghost hero-cta-sm">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      Resume
-    </a>
-  </div>
-</section>
-
 </main>
 
-<footer>
-  <div class="footer-links">
-    <a id="emailFooter" href="#">email</a>
-    <a href="https://www.linkedin.com/in/jose-barrantes/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    <a href="https://github.com/jospablo777" target="_blank" rel="noopener noreferrer">GitHub</a>
-  </div>
-  <p>&copy; <span id="footerYear">2026</span> José P. Barrantes. Written in HTML, CSS, and JavaScript. No build step.</p>
+<footer class="flip">
+  <p class="wrap">© 2026 José Pablo Barrantes. Written in HTML, CSS, and JavaScript. <a href="#main">Back to the fraud desk</a></p>
 </footer>
 
-<button class="back-to-top" aria-label="Back to top">
-  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-</button>
+<dialog class="win app" id="app-fraud" aria-labelledby="app-fraud-title">
+  <div class="bar"><h2 id="app-fraud-title">Real-Time Fraud Prevention System</h2><button class="shut" type="button" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="app-body">
+    <div class="demo" id="cables"></div>
+    <div class="app-text">
+      
+      <p class="room-name">2026, version 2</p>
+      <p>A small version of the fraud system that a bank runs, to play with and to learn from. A simulated bank with 20,000 cards sends 46,000 payments a day to Kafka, and about 78 of them are fraud. MageML streams compare each payment with the past of its card and score it as it arrives. The scores go to a Delta table and the alerts to PostgreSQL. Analysts review the alerts in a Streamlit dashboard, and one command starts the whole system.</p>
+      <h3>Why it matters</h3>
+      <p>Each alert shows its expected loss and the reasons behind the score, and the analyst decides. On 14 test days of simulated payments, the system finds 79% of the fraud with 165 alerts a day, and 36% of those alerts are right. The median time from a payment to its score is 45 ms. In the crash test I killed four containers one after the other, and no payment was lost or counted twice.</p>
+      <p class="tech"><strong>Built with</strong> Python, Kafka, MageML, Delta Lake, PostgreSQL, FastAPI, Streamlit, Docker Compose, explainable ML.</p>
+      <ul class="app-links"><li><a class="btn small quiet" href="https://github.com/jospablo777/fraud_prevention_mage" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a class="btn small quiet" href="https://github.com/jospablo777/fraud_prevention_mage/blob/main/docs/model-card.md" target="_blank" rel="noopener noreferrer">Model card</a></li><li><a class="btn small quiet" href="https://github.com/jospablo777/fraud_prevention_mage/blob/main/benchmarks/README.md" target="_blank" rel="noopener noreferrer">Benchmarks</a></li></ul>
+    </div>
+  </div>
+</dialog>
 
-<script src="js/main.js"></script>
+<dialog class="win app" id="app-orus" aria-labelledby="app-orus-title">
+  <div class="bar"><h2 id="app-orus-title">Cerveza sin filas en Orus Fest</h2><button class="shut" type="button" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="app-body">
+    <div class="demo" id="festival"></div>
+    <div class="app-text">
+      
+      <p class="room-name">2026, Mexico City</p>
+      <p>An agent-based model of attendance and beer sales at Orus Fest, a music festival in Mexico City. At the 2026 edition, the line to exchange beer tickets at the bar took over 40 minutes between 18:00 and 20:00. The model is calibrated to what we saw that night with approximate Bayesian computation, then it reruns the night with other ways of selling and other crews. Every scenario uses the same random seed per night, so the difference from the 2026 setup is the effect of the change.</p>
+      <h3>Why it matters</h3>
+      <p>In 2026 about 4 people served beer. In the simulation, 24 people in the busiest hours (12 at the bar and 12 on the floor) bring the wait to 3 minutes (between 2 and 6), and about 3,200 more beers are sold per night (between 2,100 and 4,600). Orus Fest also supports a shelter for homeless dogs and cats.</p>
+      <p class="tech"><strong>Built with</strong> Python, R, Quarto, agent-based model, approximate Bayesian computation, Kaplan-Meier, counterfactuals.</p>
+      <ul class="app-links"><li><a class="btn small quiet" href="https://jospablo777.github.io/orus_fest_beer_sales_simulation/en.html" target="_blank" rel="noopener noreferrer">Report</a></li><li><a class="btn small quiet" href="https://github.com/jospablo777/orus_fest_beer_sales_simulation" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a class="btn small quiet" href="https://jospablo777.github.io/orus_fest_beer_sales_simulation/" target="_blank" rel="noopener noreferrer">Report in Spanish</a></li></ul>
+    </div>
+  </div>
+</dialog>
 
+<dialog class="win app" id="app-iowa" aria-labelledby="app-iowa-title">
+  <div class="bar"><h2 id="app-iowa-title">Iowa Liquor Sales Analysis</h2><button class="shut" type="button" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="app-body">
+    <div class="demo" id="bottles"></div>
+    <div class="app-text">
+      
+      <p class="room-name">Updated in December 2026</p>
+      <p>An analysis of the liquor sales of Iowa, from 2012 to November 2026. It explores the time series with STL decomposition and an isolation forest, and compares the sales before and during the pandemic with best2. Then it asks how much of that change the pandemic caused, and if more products bring more sales. To answer, it uses causal diagrams (DAGs), a forecast of the world without a pandemic, placebo tests, and difference in differences. The article has eight charts that you can play with.</p>
+      <h3>Why it matters</h3>
+      <p>Bottle sales were 14% higher during the pandemic than in the three years before, and a good part of that was growth that Iowa already had. Compared with the forecast without a pandemic, the stores bought 7.5% more alcohol in the first year (interval from 5.7 to 9.5%) and 5% more in the second. The effect of having more products depends on which months you compare, so the article plans an experiment to measure it.</p>
+      <p class="tech"><strong>Built with</strong> R, DuckDB, Quarto, best2, Bayesian inference, difference in differences, STL decomposition, anomaly detection.</p>
+      <ul class="app-links"><li><a class="btn small quiet" href="https://jospablo777.github.io/iowa_liquor_sales_analysis/iowa_liquor_analysis.html" target="_blank" rel="noopener noreferrer">Article</a></li><li><a class="btn small quiet" href="https://github.com/jospablo777/iowa_liquor_sales_analysis" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="win app" id="app-pipeline" aria-labelledby="app-pipeline-title">
+  <div class="bar"><h2 id="app-pipeline-title">High-Performance Analytics Pipeline</h2><button class="shut" type="button" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="app-body">
+    <div class="demo" id="memory"></div>
+    <div class="app-text">
+      
+      <p class="room-name">Updated in December 2026</p>
+      <p>A data pipeline that runs on your own computer. It takes 35.5 million rows of liquor sales from the API of the State of Iowa, transforms them with Polars, and stores them in monthly Parquet files that you can query with DuckDB. The same pipeline is written in Python and in Rust, so you can compare them block by block. The tutorial explains how to build it, and then uses the data for a map in R and a sales forecast in Python.</p>
+      <h3>Why it matters</h3>
+      <p>With five years of sales (10.7 million rows), the original pipeline needed 36 GB of RAM. The new ones need around 1 GB, and they are ten times faster without counting the download. The complete data set runs on a laptop, with no cluster and no database server.</p>
+      <p class="tech"><strong>Built with</strong> Python, Rust, R, MageML, Polars, DuckDB, Parquet, skforecast, geospatial data.</p>
+      <ul class="app-links"><li><a class="btn small quiet" href="https://jospablo777.github.io/mage_duckdb_pipeline/data_pipeline_mage.html" target="_blank" rel="noopener noreferrer">Article</a></li><li><a class="btn small quiet" href="https://github.com/jospablo777/mage_duckdb_pipeline" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a class="btn small quiet" href="https://github.com/jospablo777/mage_duckdb_pipeline/blob/main/benchmarks/README.md" target="_blank" rel="noopener noreferrer">Benchmarks</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="win app" id="app-feature" aria-labelledby="app-feature-title">
+  <div class="bar"><h2 id="app-feature-title">Time-Series Feature Store (MageML + Feast)</h2><button class="shut" type="button" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="app-body">
+    <div class="demo" id="weeks"></div>
+    <div class="app-text">
+      
+      <p class="room-name">First presented at DataDay Monterrey 2025</p>
+      <p>A workshop to build a feature store for time-series forecasting. It turns 35.5 million liquor sales of Iowa into features, keeps them in Feast, and forecasts the bottles that each brand of stores will buy in the next eight weeks, by type of liquor. MageML runs the four pipelines, and a new model takes the place of the old one only if it passes the release rules. Everything runs on a laptop with less than 2 GB of RAM. You can follow it as a tutorial or as a presentation.</p>
+      <h3>Why it matters</h3>
+      <p>A feature with the wrong date leaks the future into the training, and nothing fails when it happens. The tutorial repeats that mistake on purpose. In the notebook, the model seems to miss only 1.4 of each 100 bottles one week ahead, and when it has to forecast for real it misses 18.6. With the right dates it misses 13.6.</p>
+      <p class="tech"><strong>Built with</strong> Python, MageML, Feast, DuckDB, Polars, LightGBM, MLflow, SQLite.</p>
+      <ul class="app-links"><li><a class="btn small quiet" href="https://jospablo777.github.io/time_series_feature_store/tutorial.html" target="_blank" rel="noopener noreferrer">Tutorial</a></li><li><a class="btn small quiet" href="https://github.com/jospablo777/time_series_feature_store" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a class="btn small quiet" href="https://jospablo777.github.io/time_series_feature_store/" target="_blank" rel="noopener noreferrer">Slides</a></li><li><a class="btn small quiet" href="https://sg.com.mx/dataday/sessions/2025mty/construccion-de-un-feature-store-para-series-de-tiempo-con-mage-y-feast/" target="_blank" rel="noopener noreferrer">Talk page</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="win app" id="app-api" aria-labelledby="app-api-title">
+  <div class="bar"><h2 id="app-api-title">ML Model API Microservice</h2><button class="shut" type="button" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="app-body">
+    <div class="demo" id="hours"></div>
+    <div class="app-text">
+      
+      <p class="room-name">Updated in December 2026</p>
+      <p>A microservice that predicts bike rentals with a CatBoost model and explains each prediction in bikes. A new version of the model has to beat a simple table in an exam with future months before it answers requests. Pytest checks the API, the model and the data, and GitHub Actions publishes the Docker image for Intel and ARM. The tutorial explains each part, and has two tools to break a request and to ask the model without a server.</p>
+      <h3>Why it matters</h3>
+      <p>With hours chosen at random, the first model seemed to miss by 63 bikes. With future months it missed by 128, more than a spreadsheet. The new one misses by 62. I also compared it with the 14 years of real trips that followed, and it needed a replacement after two months.</p>
+      <p class="tech"><strong>Built with</strong> Python, FastAPI, CatBoost, Pydantic, Polars, Docker, pytest, GitHub Actions, uv.</p>
+      <ul class="app-links"><li><a class="btn small quiet" href="https://jospablo777.github.io/ml_model_api/bikesharing_api.html" target="_blank" rel="noopener noreferrer">Article</a></li><li><a class="btn small quiet" href="https://github.com/jospablo777/ml_model_api" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="win app" id="app-best2" aria-labelledby="app-best2-title">
+  <div class="bar"><h2 id="app-best2-title">best2, an R package</h2><button class="shut" type="button" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="app-body">
+    <div class="demo" id="bones"></div>
+    <div class="app-text">
+      
+      <p class="room-name">2026, successor to the BEST package</p>
+      <p>A Bayesian alternative for comparing groups, for when you are more interested in the magnitude of the effect than in a p-value. It works for scientific studies and A/B tests. best2 helps you evaluate, in probabilistic terms, how large the difference between groups is and whether it is large enough to matter. The model uses a t distribution for each group (Kruschke, 2013), so a few extreme values do not distort the result. There are also models for conversions, counts, skewed outcomes, and times to an event. For A/B tests, best2 checks the metric and the data before any effect is read, helps to plan the sample size and the interim looks, and helps to decide the test against a region of practical equivalence.</p>
+      <h3>Why it matters</h3>
+      <p>A large p-value can’t show that two groups are practically equal, and best2 can. The original BEST package was archived on CRAN in 2023. best2 reproduces its posterior when the classic priors are requested, and it beats the original package in performance and inference speed. The methods were tested on thousands of simulated experiments with a known truth, to confirm their reliability.</p>
+      <p class="tech"><strong>Built with</strong> R, Stan, Bayesian analysis, A/B testing, CUPED, experimental design.</p>
+      <ul class="app-links"><li><a class="btn small quiet" href="https://jospablo777.github.io/best2/" target="_blank" rel="noopener noreferrer">Documentation</a></li><li><a class="btn small quiet" href="https://github.com/jospablo777/best2" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a class="btn small quiet" href="https://jospablo777.r-universe.dev/best2" target="_blank" rel="noopener noreferrer">R-universe</a></li></ul>
+      <div class="boss"><div class="bed-big" role="img" aria-label="Little Mai sleeps in her basket with yellow pajamas and dreams of a bone and of a bell curve"></div><p>Little Mai supervises the project, she is a big fan of John Kruschke.</p></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="win app" id="app-mage" aria-labelledby="app-mage-title">
+  <div class="bar"><h2 id="app-mage-title">MageML, a fork of Mage</h2><button class="shut" type="button" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="app-body">
+    <div class="demo" id="orders"></div>
+    <div class="app-text">
+      
+      <p class="room-name">2026, in production at IBM Fraud Prevention Engineering</p>
+      <p>A fork of the Mage pipeline platform, extended for ML engineering. Pipelines can mix Python, SQL, R, and Rust blocks. Rust blocks run on Polars, and consecutive Rust blocks compile into one program. R blocks share one session with a locked package environment. Any pipeline can be exported as a Docker image with an HTTP API, schedules, run history, and metrics, then deployed to Kubernetes, Cloud Run, Azure Container Apps, AWS ECS, or IBM Code Engine. The same services serve inference for scikit-learn, XGBoost, LightGBM, PyTorch, and ONNX models.</p>
+      <h3>Why it matters</h3>
+      <p>My team, Fraud Prevention Engineering at IBM, runs MageML in production on IBM Cloud. Its data integrations run in Rust, and they read one million rows from PostgreSQL in 1.2 seconds. The original needs 30.1. For ML work, it adds data contracts, run records, MLflow experiment tracking, model release checks, output monitoring, and a Feast client to Mage. The stack moves to Python 3.12, pandas 3, Polars 2, and NumPy 2, and MageML sends no usage statistics.</p>
+      <p class="tech"><strong>Built with</strong> Python, Rust, R, SQL, Polars, Docker, MLflow, Feast, model serving.</p>
+      <ul class="app-links"><li><a class="btn small quiet" href="https://github.com/jospablo777/mage-ml/tree/master/docs-md" target="_blank" rel="noopener noreferrer">Documentation</a></li><li><a class="btn small quiet" href="https://github.com/jospablo777/mage-ml" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a class="btn small quiet" href="https://github.com/mage-ai/mage-ai" target="_blank" rel="noopener noreferrer">Upstream: Mage</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+<script src="js/payments.js"></script>
+<script src="js/core.js"></script>
+<script src="js/desk.js"></script>
+<script src="js/path.js"></script>
+<script src="js/building.js"></script>
+<script src="js/cables.js"></script>
+<script src="js/memory.js"></script>
+<script src="js/weeks.js"></script>
+<script src="js/hours.js"></script>
+<script src="js/bones.js"></script>
+<script src="js/orders.js"></script>
+<script src="js/festival.js"></script>
+<script src="js/bottles.js"></script>
+<script src="js/interview.js"></script>
+<script src="js/ending.js"></script>
+<script src="js/place.js"></script>
 </body>
 </html>
