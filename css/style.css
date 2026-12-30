@@ -562,12 +562,13 @@ footer a:hover { color: #fff; }
   .interview { display: block; }
   .said { min-height: 0; padding: 14px 16px; }
   .asks { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px; }
-  .asks li { scroll-margin: 236px 0 16px; }
+  .asks li { scroll-margin-bottom: 16px; }
   .ask-btn { height: auto; }
   .asks .open .reply { display: block; padding: 12px 6px 10px 14px; }
 }
 @media (max-width: 720px) and (min-height: 600px) {
   .office { position: sticky; top: 61px; z-index: 2; }
+  .asks li, .ask-btn { scroll-margin-top: calc(44.44vw - 24px); } /* a question stops below the room, whose height depends on the width */
 }
 @media (max-width: 389px) {
   .top nav { gap: 6px; }

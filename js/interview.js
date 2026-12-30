@@ -38,7 +38,6 @@
       item.classList.add('open');
       reply.innerHTML = answers.get(id) + invite(true);
       lines(reply);
-      if (fromRoom) item.scrollIntoView({ block: 'nearest' });
     }
     paint();
     const all = asked.size === buttons.length, words = answers.get(id).split(' ').length;
@@ -48,6 +47,7 @@
     clearTimeout(quiet);
     quiet = setTimeout(() => { man.classList.remove('talk'); man.classList.toggle('glad', all); }, Math.min(3200, 700 + words * 45));
     Story.add('ask', `I asked José ${asked.size} of ${buttons.length} questions in the interview.`);
+    if (small.matches) item.scrollIntoView({ block: 'nearest' }); // after Story.add(), which can add a line to the note about the bones
   }
 
   const hint = (id, on) => [...buttons, ...spots].forEach(e => e.classList.toggle('hint', on && e.dataset.ask === id));
