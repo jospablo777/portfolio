@@ -20,6 +20,7 @@
 
   --label-ml: #c0392b; --label-ml-text: #f08a7b;
   --label-data-eng: #2980b9; --label-data-eng-text: #6cb6ea;
+  --label-soft: #b0835a; --label-soft-text: #dcb894;
   --label-stats: #8e44ad; --label-stats-text: #c795e6;
   --label-data-sci: #27ae60; --label-data-sci-text: #4bd685;
   --label-mlops: #e67e22; --label-mlops-text: #efa650;
@@ -40,6 +41,7 @@
 
   --label-ml: #b03225; --label-ml-text: #a52d21;
   --label-data-eng: #1f6fa8; --label-data-eng-text: #196293;
+  --label-soft: #8a5f38; --label-soft-text: #6b4423;
   --label-stats: #7a3a9c; --label-stats-text: #6b2d8f;
   --label-data-sci: #1e8b4f; --label-data-sci-text: #176b3d;
   --label-mlops: #c26a12; --label-mlops-text: #87490e;
@@ -269,6 +271,7 @@ section > .wrap > h2, .job h2, .contact h2 { margin-bottom: 18px; }
 /* A label has the same class in the filters and in the projects. */
 .l-ml-eng { --c: var(--label-ml); --ct: var(--label-ml-text); }
 .l-data-eng { --c: var(--label-data-eng); --ct: var(--label-data-eng-text); }
+.l-soft-eng { --c: var(--label-soft); --ct: var(--label-soft-text); }
 .l-stats { --c: var(--label-stats); --ct: var(--label-stats-text); }
 .l-causal { --c: var(--label-causal); --ct: var(--label-causal-text); }
 .l-data-sci { --c: var(--label-data-sci); --ct: var(--label-data-sci-text); }

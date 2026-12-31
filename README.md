@@ -28,8 +28,8 @@ robots.txt / sitemap.xml
 
 - **Adding a project:** copy a `<li class="room">` block in `#projects` and a `<dialog class="app">`
   block at the end of the page. The `data-open` of the button has to match the id of the dialog
-  (`data-open="fraud"` opens `app-fraud`). In `data-labels` write a subset of `ml-eng data-eng stats
-  causal data-sci mlops api simulation time-series fraud tutorial`, separated by spaces, and add one
+  (`data-open="fraud"` opens `app-fraud`). In `data-labels` write a subset of `ml-eng data-eng soft-eng
+  stats causal data-sci mlops api simulation time-series fraud tutorial`, separated by spaces, and add one
   `<li class="chip l-fraud">` for each label. The drawing of the room is 116x64 pixels with four frames
   in a row (`img/room-name.png`), and `css/style.css` has one line for each drawing.
 - **Link to a project:** `/#open-fraud` opens the page with that window.
