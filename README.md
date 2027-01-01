@@ -14,7 +14,8 @@ js/building.js          Filter, windows of the projects, and the bones of Little
 js/interview.js         Nine questions and their answers
 js/ending.js            Notes about what the visitor played
 js/place.js             Keeps the reading place when a phone rotates
-js/cables.js, festival.js, bottles.js, memory.js, weeks.js, hours.js, bones.js, orders.js
+js/cables.js, watch.js, reasons.js, festival.js, bottles.js, memory.js, weeks.js, hours.js,
+js/bones.js, orders.js
                         One game for each project window
 img/                    Drawings. One pixel of a drawing is 3 CSS pixels
 fonts/                  Jersey 10 and Ubuntu, with their licences
@@ -29,16 +30,19 @@ robots.txt / sitemap.xml
 - **Adding a project:** copy a `<li class="room">` block in `#projects` and a `<dialog class="app">`
   block at the end of the page. The `data-open` of the button has to match the id of the dialog
   (`data-open="fraud"` opens `app-fraud`). In `data-labels` write a subset of `ml-eng data-eng soft-eng
-  stats causal data-sci mlops api simulation time-series fraud tutorial`, separated by spaces, and add one
-  `<li class="chip l-fraud">` for each label. The drawing of the room is 116x64 pixels with four frames
-  in a row (`img/room-name.png`), and `css/style.css` has one line for each drawing.
+  stats causal data-sci mlops interpret api simulation time-series fraud tutorial`, separated by spaces,
+  and add one `<li class="chip l-fraud">` for each label. The drawing of the room is 116x64 pixels with
+  four frames in a row (`img/room-name.png`), and `css/style.css` has one line for each drawing.
+- **Under renovation:** the last room has no project. Its `data-labels` is empty, so the filter doesn't
+  count it. The next project takes its place.
 - **Link to a project:** `/#open-fraud` opens the page with that window.
 - **Adding a filter label:** add a `--label-x` / `--label-x-text` pair to both blocks of colours in
   `css/style.css`, a `.l-x` rule next to the others, and a `.filter` button.
 - **Adding a game:** write its script with `scene()` of `js/core.js`, call `Story.add('name', 'I ...')`
   when the visitor plays, and add the name to `PLACES` in `js/building.js` and to `order` in
   `js/ending.js`. The first list gives the bone, and the second one writes the note at the end. After
-  `Story.add()`, call `reveal(answer)`. It moves the window until the answer is visible.
+  `Story.add()`, call `reveal(answer)`. It moves the window until the answer is visible. On phones, a
+  drawing with the class `stays` doesn't scroll away.
 - **Icons:** `icon('name')` needs a `<symbol id="i-name">` at the start of `<body>`.
 - **Interview:** each question is a button and a paragraph in `#ask`. The `data-ask` of the button
   matches the object of the room (`.spot`).

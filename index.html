@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>José Pablo Barrantes, Machine Learning Engineer</title>
-<meta name="description" content="Machine learning engineer in fraud prevention at IBM. A page to play with: fraud, data pipelines, feature stores, simulations and Bayesian statistics.">
+<meta name="description" content="Machine learning engineer in fraud prevention at IBM. A page to play with: fraud, model monitoring, interpretable ML, data pipelines and Bayesian statistics.">
 <meta name="author" content="José Pablo Barrantes">
 <link rel="canonical" href="https://jospablo777.github.io/portfolio/">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="José Pablo Barrantes">
 <meta property="og:title" content="José Pablo Barrantes, Machine Learning Engineer">
-<meta property="og:description" content="Machine learning engineer in fraud prevention at IBM. A page to play with: fraud, data pipelines, feature stores, simulations and Bayesian statistics.">
+<meta property="og:description" content="Machine learning engineer in fraud prevention at IBM. A page to play with: fraud, model monitoring, interpretable ML, data pipelines and Bayesian statistics.">
 <meta property="og:url" content="https://jospablo777.github.io/portfolio/">
 <meta property="og:image" content="https://jospablo777.github.io/portfolio/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="Pixel art of José Pablo Barrantes, with curly hair and glasses, and Little Mai, a small blonde dog, in front of a volcano at sunset">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="José Pablo Barrantes, Machine Learning Engineer">
-<meta name="twitter:description" content="Machine learning engineer in fraud prevention at IBM. A page to play with: fraud, data pipelines, feature stores, simulations and Bayesian statistics.">
+<meta name="twitter:description" content="Machine learning engineer in fraud prevention at IBM. A page to play with: fraud, model monitoring, interpretable ML, data pipelines and Bayesian statistics.">
 <meta name="twitter:image" content="https://jospablo777.github.io/portfolio/og-cover.png">
 <meta name="twitter:image:alt" content="Pixel art of José Pablo Barrantes, with curly hair and glasses, and Little Mai, a small blonde dog, in front of a volcano at sunset">
 <meta name="theme-color" content="#1b151b">
@@ -47,7 +47,7 @@
   "url": "https://jospablo777.github.io/portfolio/",
   "image": "https://jospablo777.github.io/portfolio/portfolio_pic.jpg",
   "jobTitle": "Machine Learning Engineer",
-  "description": "Machine learning engineer in fraud prevention at IBM. A page to play with: fraud, data pipelines, feature stores, simulations and Bayesian statistics.",
+  "description": "Machine learning engineer in fraud prevention at IBM. A page to play with: fraud, model monitoring, interpretable ML, data pipelines and Bayesian statistics.",
   "worksFor": {
     "@type": "Organization",
     "name": "IBM"
@@ -68,6 +68,8 @@
     "Machine Learning Engineering",
     "Fraud Prevention",
     "MLOps",
+    "Model Monitoring",
+    "Interpretable Machine Learning",
     "Feature Stores",
     "Bayesian Data Analysis",
     "Causal Inference",
@@ -263,22 +265,42 @@
 <!-- 4. The projects -->
 <section class="projects" id="projects">
   <div class="wrap">
-    <h2>I also build systems that you can open</h2>
+    <h2>I also build systems that you can explore</h2>
     <p class="sub">Each room is a project. Choose a subject and its lights turn on.</p>
-    <div class="filters" role="group" aria-label="Subjects"><button class="filter" type="button" data-filter="all" aria-pressed="true">All the lights</button><button class="filter l-ml-eng" type="button" data-filter="ml-eng" aria-pressed="false">ML Eng</button><button class="filter l-data-eng" type="button" data-filter="data-eng" aria-pressed="false">Data Eng</button><button class="filter l-soft-eng" type="button" data-filter="soft-eng" aria-pressed="false">Software Engineering</button><button class="filter l-stats" type="button" data-filter="stats" aria-pressed="false">Stats</button><button class="filter l-causal" type="button" data-filter="causal" aria-pressed="false">Causal Inference</button><button class="filter l-data-sci" type="button" data-filter="data-sci" aria-pressed="false">Data Science</button><button class="filter l-mlops" type="button" data-filter="mlops" aria-pressed="false">MLOps</button><button class="filter l-api" type="button" data-filter="api" aria-pressed="false">API</button><button class="filter l-simulation" type="button" data-filter="simulation" aria-pressed="false">Simulation</button><button class="filter l-time-series" type="button" data-filter="time-series" aria-pressed="false">Time Series</button><button class="filter l-fraud" type="button" data-filter="fraud" aria-pressed="false">Fraud</button><button class="filter l-tutorial" type="button" data-filter="tutorial" aria-pressed="false">Tutorial</button></div>
+    <div class="filters" role="group" aria-label="Subjects"><button class="filter" type="button" data-filter="all" aria-pressed="true">All the lights</button><button class="filter l-ml-eng" type="button" data-filter="ml-eng" aria-pressed="false">ML Eng</button><button class="filter l-data-eng" type="button" data-filter="data-eng" aria-pressed="false">Data Eng</button><button class="filter l-soft-eng" type="button" data-filter="soft-eng" aria-pressed="false">Software Engineering</button><button class="filter l-stats" type="button" data-filter="stats" aria-pressed="false">Stats</button><button class="filter l-causal" type="button" data-filter="causal" aria-pressed="false">Causal Inference</button><button class="filter l-data-sci" type="button" data-filter="data-sci" aria-pressed="false">Data Science</button><button class="filter l-mlops" type="button" data-filter="mlops" aria-pressed="false">MLOps</button><button class="filter l-interpret" type="button" data-filter="interpret" aria-pressed="false">Interpretable ML</button><button class="filter l-api" type="button" data-filter="api" aria-pressed="false">API</button><button class="filter l-simulation" type="button" data-filter="simulation" aria-pressed="false">Simulation</button><button class="filter l-time-series" type="button" data-filter="time-series" aria-pressed="false">Time Series</button><button class="filter l-fraud" type="button" data-filter="fraud" aria-pressed="false">Fraud</button><button class="filter l-tutorial" type="button" data-filter="tutorial" aria-pressed="false">Tutorial</button></div>
     <p class="lit" id="lit" role="status"></p>
   </div>
   <div class="building">
     <div class="roof" aria-hidden="true"></div>
     <ul class="rooms">
-      <li class="room" id="fraud" data-labels="fraud ml-eng data-eng mlops simulation">
+      <li class="room" id="fraud" data-labels="fraud ml-eng data-eng mlops interpret simulation">
         <div class="art art-room-fraud" style="--w:116;--h:64;--n:4" aria-hidden="true"></div>
         <div class="room-text">
           <h3>Which payments should an analyst see first?</h3>
           <p class="room-name">Real-Time Fraud Prevention System</p>
           <p>Out of 46,000 simulated payments a day, the system raises 165 alerts and finds 79% of the fraud.</p>
-          <ul class="chips" aria-label="Subjects"><li class="chip l-fraud">Fraud</li><li class="chip l-ml-eng">ML Eng</li><li class="chip l-data-eng">Data Eng</li><li class="chip l-mlops">MLOps</li><li class="chip l-simulation">Simulation</li></ul>
+          <ul class="chips" aria-label="Subjects"><li class="chip l-fraud">Fraud</li><li class="chip l-ml-eng">ML Eng</li><li class="chip l-data-eng">Data Eng</li><li class="chip l-mlops">MLOps</li><li class="chip l-interpret">Interpretable ML</li><li class="chip l-simulation">Simulation</li></ul>
           <div class="room-actions"><button class="btn small" type="button" data-open="fraud"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Pull a cable</button><ul class="plain-links"><li><a href="https://github.com/jospablo777/fraud_prevention_mage" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Real-Time Fraud Prevention System (opens in a new tab)">GitHub</a></li></ul></div>
+        </div>
+      </li>
+      <li class="room" id="monitor" data-labels="mlops ml-eng fraud stats simulation">
+        <div class="art art-room-monitor" style="--w:116;--h:64;--n:4" aria-hidden="true"></div>
+        <div class="room-text">
+          <h3>How do you notice that a model got worse?</h3>
+          <p class="room-name">ML Monitoring System</p>
+          <p>I broke six simulated banks in twelve ways. The monitor noticed seven of the changes on the first day, and the other five within four days.</p>
+          <ul class="chips" aria-label="Subjects"><li class="chip l-mlops">MLOps</li><li class="chip l-ml-eng">ML Eng</li><li class="chip l-fraud">Fraud</li><li class="chip l-stats">Stats</li><li class="chip l-simulation">Simulation</li></ul>
+          <div class="room-actions"><button class="btn small" type="button" data-open="monitor"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Break the bank</button><ul class="plain-links"><li><a href="https://github.com/jospablo777/fraud_prevention_mage" target="_blank" rel="noopener noreferrer" aria-label="GitHub: ML Monitoring System (opens in a new tab)">GitHub</a></li></ul></div>
+        </div>
+      </li>
+      <li class="room" id="explain" data-labels="interpret ml-eng data-sci fraud">
+        <div class="art art-room-explain" style="--w:116;--h:64;--n:4" aria-hidden="true"></div>
+        <div class="room-text">
+          <h3>Why did the model say 82%?</h3>
+          <p class="room-name">Model Interpretation Layer</p>
+          <p>When the score is in the middle, 26 of 100 alerts are fraud. If a second model says high, they are 77, and if it says low, they are 8.</p>
+          <ul class="chips" aria-label="Subjects"><li class="chip l-interpret">Interpretable ML</li><li class="chip l-ml-eng">ML Eng</li><li class="chip l-data-sci">Data Science</li><li class="chip l-fraud">Fraud</li></ul>
+          <div class="room-actions"><button class="btn small" type="button" data-open="explain"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Change a payment</button><ul class="plain-links"><li><a href="https://github.com/jospablo777/fraud_prevention_mage" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Model Interpretation Layer (opens in a new tab)">GitHub</a></li></ul></div>
         </div>
       </li>
       <li class="room" id="orus" data-labels="simulation stats data-sci time-series">
@@ -321,13 +343,13 @@
           <div class="room-actions"><button class="btn small" type="button" data-open="feature"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Choose a box</button><ul class="plain-links"><li><a href="https://jospablo777.github.io/time_series_feature_store/tutorial.html" target="_blank" rel="noopener noreferrer" aria-label="Tutorial: Time-Series Feature Store (MageML + Feast) (opens in a new tab)">Tutorial</a></li><li><a href="https://github.com/jospablo777/time_series_feature_store" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Time-Series Feature Store (MageML + Feast) (opens in a new tab)">GitHub</a></li></ul></div>
         </div>
       </li>
-      <li class="room" id="api" data-labels="ml-eng mlops api tutorial">
+      <li class="room" id="api" data-labels="ml-eng mlops api interpret tutorial">
         <div class="art art-room-api" style="--w:116;--h:64;--n:4" aria-hidden="true"></div>
         <div class="room-text">
           <h3>How many bikes will the city rent at 8:00?</h3>
           <p class="room-name">ML Model API Microservice</p>
           <p>An average hour has 250 bikes. In the exam with future months, the first model missed by 128, and the new one misses by 62.</p>
-          <ul class="chips" aria-label="Subjects"><li class="chip l-ml-eng">ML Eng</li><li class="chip l-mlops">MLOps</li><li class="chip l-api">API</li><li class="chip l-tutorial">Tutorial</li></ul>
+          <ul class="chips" aria-label="Subjects"><li class="chip l-ml-eng">ML Eng</li><li class="chip l-mlops">MLOps</li><li class="chip l-api">API</li><li class="chip l-interpret">Interpretable ML</li><li class="chip l-tutorial">Tutorial</li></ul>
           <div class="room-actions"><button class="btn small" type="button" data-open="api"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Build the tower</button><ul class="plain-links"><li><a href="https://jospablo777.github.io/ml_model_api/bikesharing_api.html" target="_blank" rel="noopener noreferrer" aria-label="Article: ML Model API Microservice (opens in a new tab)">Article</a></li><li><a href="https://github.com/jospablo777/ml_model_api" target="_blank" rel="noopener noreferrer" aria-label="GitHub: ML Model API Microservice (opens in a new tab)">GitHub</a></li></ul></div>
         </div>
       </li>
@@ -361,6 +383,13 @@
           <div class="room-actions"><a class="btn small quiet" href="#writing">See the talks</a><ul class="plain-links"><li><a href="https://nerdearla.com/nerdflix/tHTcBGFZgZ4/" target="_blank" rel="noopener noreferrer">Video in Spanish</a></li><li><a href="https://jospablo777.github.io/fraud_ml_design_pattern/technical_article.html" target="_blank" rel="noopener noreferrer">Article</a></li></ul></div>
         </div>
       </li>
+      <li class="room" id="renovation" data-labels="">
+        <div class="art art-room-renovation" style="--w:116;--h:64;--n:4" aria-hidden="true"></div>
+        <div class="room-text">
+          <h3>Under renovation</h3>
+          <p>I am preparing the next project. Little Mai already walked on the fresh paint.</p>
+        </div>
+      </li>
     </ul>
     <div class="ground"><button class="bed" type="button" aria-label="Wake up Little Mai"></button><div class="bone-row" aria-hidden="true"></div></div>
   </div>
@@ -374,7 +403,7 @@
     <dl>
       <div style="--i:0"><dt>Languages</dt><dd>Python, R (tidyverse), SQL, Bash</dd></div>
       <div style="--i:1"><dt>Machine learning</dt><dd>CatBoost, scikit-learn, PyTorch, sktime, interpretable ML, human-in-the-loop design</dd></div>
-      <div style="--i:2"><dt>MLOps and platform</dt><dd>Mage, MLflow, Feast, FastAPI, Docker, Kubernetes, GitHub Actions, IBM Cloud, AWS</dd></div>
+      <div style="--i:2"><dt>MLOps and platform</dt><dd>Mage, MLflow, Feast, Evidently, NannyML, FastAPI, Docker, Kubernetes, GitHub Actions, IBM Cloud, AWS</dd></div>
       <div style="--i:3"><dt>Data platforms</dt><dd>DuckDB, ClickHouse, PostgreSQL, Kafka, Polars, pandas, data modeling</dd></div>
       <div style="--i:4"><dt>Statistics</dt><dd>Bayesian data analysis, causal inference, experimental design, A/B testing, agent-based models</dd></div>
       <div style="--i:5"><dt>Fraud and risk</dt><dd>Fraud detection, risk scoring, real-time detection, decision support for analysts, case triage</dd></div>
@@ -471,7 +500,7 @@
         <li><button class="ask-btn" type="button" data-ask="laptop">What do you do on a normal day?</button><p class="reply">I develop the models, but most of my time goes into the infrastructure that trains, deploys, monitors, and retrains them. I work every day with fraud analysts, software and DevOps engineers, and business stakeholders.</p></li>
         <li><button class="ask-btn" type="button" data-ask="trophy">What results can you show?</button><p class="reply">At IBM, every fraud case now has a score and the team reacts faster. That work earned me the IBM Entrepreneur Award 2026. At Moody’s Analytics, I made our code run up to 30x faster. At the bank BAC Credomatic, our own dashboards saved budget on licenses.</p></li>
         <li><button class="ask-btn" type="button" data-ask="board">Have you led or taught people?</button><p class="reply">Yes. At IBM I mentor and lead the junior developers in data science, MLOps, and platform work. Before that, I taught biology to more than 900 university students.</p></li>
-        <li><button class="ask-btn" type="button" data-ask="exam">How do you know that a model is ready?</button><p class="reply">It has to pass an exam with future data. In <a href="#api">my bike rental project</a>, the first model seemed to miss by 63 bikes, and with future months it missed by 128. The new one had to beat a simple table before it could answer a request.</p></li>
+        <li><button class="ask-btn" type="button" data-ask="exam">How do you know that a model is ready?</button><p class="reply">It has to pass an exam with future data. In <a href="#api">my bike rental project</a>, the first model seemed to miss by 63 bikes, and with future months it missed by 128. The new one had to beat a simple table before it could answer a request. After that day somebody has to watch it, and in <a href="#monitor">my fraud project</a> a monitor does it.</p></li>
         <li><button class="ask-btn" type="button" data-ask="microscope">How did a biologist get here?</button><p class="reply">I taught biology at the Universidad de Costa Rica and published <a href="#papers">three papers</a> about bats. In 2019 I trained in machine learning and deep learning at Ulm University, in Germany. In 2020 I started as a data scientist at the bank BAC Credomatic, and fraud prevention was one of my areas.</p></li>
         <li><button class="ask-btn" type="button" data-ask="diploma">What are you studying now?</button><p class="reply">An M.Sc. in Computer Science at the Universidad de Costa Rica. I am in the thesis stage, and the subject is the software architecture of systems with machine learning.</p></li>
         <li><button class="ask-btn" type="button" data-ask="clock">Where do you work from?</button><p class="reply">From Costa Rica (UTC−6), so my hours overlap with the US. I speak English and Spanish, and I have worked in cross-cultural teams.</p></li>
@@ -511,7 +540,7 @@
 </main>
 
 <footer class="flip">
-  <p class="wrap">© 2026 José Pablo Barrantes. Written in HTML, CSS, and JavaScript. <a href="#main">Back to the fraud desk</a></p>
+  <p class="wrap">© 2027 José Pablo Barrantes. Written in HTML, CSS, and JavaScript. <a href="#main">Back to the fraud desk</a></p>
 </footer>
 
 <dialog class="win app" id="app-fraud" aria-labelledby="app-fraud-title">
@@ -520,12 +549,44 @@
     <div class="demo" id="cables"></div>
     <div class="app-text">
       
-      <p class="room-name">2026, version 2</p>
-      <p>A small version of the fraud system that a bank runs, to play with and to learn from. A simulated bank with 20,000 cards sends 46,000 payments a day to Kafka, and about 78 of them are fraud. MageML streams compare each payment with the past of its card and score it as it arrives. The scores go to a Delta table and the alerts to PostgreSQL. Analysts review the alerts in a Streamlit dashboard, and one command starts the whole system.</p>
+      <p class="room-name">2026, version 2.1 in January 2027</p>
+      <p>A small version of the fraud system that a bank runs, to play with and to learn from. A simulated bank with 20,000 cards sends 46,000 payments a day to Kafka, and about 78 of them are fraud. MageML streams compare each payment with the past of its card and score it as it arrives. The scores go to a Delta table and the alerts to PostgreSQL. Analysts decide about the alerts in the <a href="#open-explain">Case desk</a>, and <a href="#open-monitor">Model watch</a> judges the model each day. One command starts the whole system.</p>
       <h3>Why it matters</h3>
-      <p>Each alert shows its expected loss and the reasons behind the score, and the analyst decides. On 14 test days of simulated payments, the system finds 79% of the fraud with 165 alerts a day, and 36% of those alerts are right. The median time from a payment to its score is 45 ms. In the crash test I killed four containers one after the other, and no payment was lost or counted twice.</p>
-      <p class="tech"><strong>Built with</strong> Python, Kafka, MageML, Delta Lake, PostgreSQL, FastAPI, Streamlit, Docker Compose, explainable ML.</p>
+      <p>Each alert shows its expected loss and the reasons behind the score, and the analyst decides. On 14 test days of simulated payments, the system finds 79% of the fraud with 165 alerts a day, and 36% of those alerts are right. The median time from a payment to its score is 44 ms. In the crash test I killed four containers one after the other, and no payment was lost or counted twice.</p>
+      <p class="tech"><strong>Built with</strong> Python, Kafka, MageML, Delta Lake, PostgreSQL, FastAPI, Streamlit, Docker Compose, explainable boosting machine.</p>
       <ul class="app-links"><li><a class="btn small quiet" href="https://github.com/jospablo777/fraud_prevention_mage" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a class="btn small quiet" href="https://github.com/jospablo777/fraud_prevention_mage/blob/main/docs/model-card.md" target="_blank" rel="noopener noreferrer">Model card</a></li><li><a class="btn small quiet" href="https://github.com/jospablo777/fraud_prevention_mage/blob/main/benchmarks/README.md" target="_blank" rel="noopener noreferrer">Benchmarks</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="win app" id="app-monitor" aria-labelledby="app-monitor-title">
+  <div class="bar"><h2 id="app-monitor-title">ML Monitoring System</h2><button class="shut" type="button" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="app-body">
+    <div class="demo" id="watch"></div>
+    <div class="app-text">
+      
+      <p class="room-name">January 2027, part of version 2.1 of the fraud system</p>
+      <p>A model learns from old payments, and then it works with new ones for months. My monitor, Model watch, compares each day with the two weeks in which the model was tested, and it asks four questions. Is the data whole? Do the payments look as before? Does the model score as before? Does it still find the fraud? It uses Evidently, NannyML, River and ruptures, and a test of my own for the reports of the victims, because only 58% of the fraud is known a day later. The page says in one sentence what is wrong, since when, and what to do. It also has a lab with nine lessons, where you break the bank yourself.</p>
+      <h3>Why it matters</h3>
+      <p>An alarm for data drift says that the payments moved, and it can’t say if the model got worse. In the study, prices that rose by 40% changed the payments, and the model still found 79% of the fraud. When the thieves learned the habits of their victims, no payment looked different, and the model found 42%. The monitor told both cases apart. In 336 days without a change, it raised one false finding.</p>
+      <p class="tech"><strong>Built with</strong> Python, MageML, Evidently, NannyML, River, ruptures, Delta Lake, DuckDB, PostgreSQL, FastAPI, Preact.</p>
+      <ul class="app-links"><li><a class="btn small quiet" href="https://github.com/jospablo777/fraud_prevention_mage" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a class="btn small quiet" href="https://github.com/jospablo777/fraud_prevention_mage/blob/main/docs/monitoring.md" target="_blank" rel="noopener noreferrer">Monitoring</a></li><li><a class="btn small quiet" href="https://github.com/jospablo777/fraud_prevention_mage/blob/main/docs/monitoring-lab.md" target="_blank" rel="noopener noreferrer">The lab</a></li></ul>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="win app" id="app-explain" aria-labelledby="app-explain-title">
+  <div class="bar"><h2 id="app-explain-title">Model Interpretation Layer</h2><button class="shut" type="button" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="app-body">
+    <div class="demo" id="reasons"></div>
+    <div class="app-text">
+      
+      <p class="room-name">January 2027, part of version 2.1 of the fraud system</p>
+      <p>The Case desk is a page for the analysts, with one alert at a time. The bars divide the score into percentage points, and they add up to it, because they are the exact Shapley values of the model. The page also tells if the payment is unusual, if a second model agrees, which small change would move the score to another level, and how the 20 most similar cases ended. The analyst looks at the history of the card, and decides.</p>
+      <h3>Why it matters</h3>
+      <p>Reasons look useful, but three published tests with fraud analysts found no better decisions with them. So I measured what each part of the page is worth, in a study with six simulated banks. With time for 20 reviews a day, the order of the list saves 40% more money than the order by risk, and it finds 5% fewer frauds. The page has closed cases to practice, and it counts how often the analyst was right with the facts alone, with the score, and with the reasons.</p>
+      <p class="tech"><strong>Built with</strong> Python, MageML, explainable boosting machine, Shapley values, CatBoost, isolation forest, counterfactuals, k-means, DuckDB, FastAPI, Preact.</p>
+      <ul class="app-links"><li><a class="btn small quiet" href="https://github.com/jospablo777/fraud_prevention_mage" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a class="btn small quiet" href="https://github.com/jospablo777/fraud_prevention_mage/blob/main/docs/interpretation.md" target="_blank" rel="noopener noreferrer">From a score to a decision</a></li><li><a class="btn small quiet" href="https://github.com/jospablo777/fraud_prevention_mage/blob/main/docs/tutorials/work-a-case.md" target="_blank" rel="noopener noreferrer">Work a case</a></li></ul>
     </div>
   </div>
 </dialog>
@@ -649,6 +710,8 @@
 <script src="js/path.js"></script>
 <script src="js/building.js"></script>
 <script src="js/cables.js"></script>
+<script src="js/watch.js"></script>
+<script src="js/reasons.js"></script>
 <script src="js/memory.js"></script>
 <script src="js/weeks.js"></script>
 <script src="js/hours.js"></script>

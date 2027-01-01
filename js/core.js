@@ -11,12 +11,13 @@ window.Story = {
 };
 
 /* The answer of a game can be under the edge of a low window. The window moves until the answer is visible, and it
-   stays in its place if the visitor scrolled after the last click. */
+   stays in its place if the visitor scrolled after the last click. On phones, some drawings stay below the title. */
 window.reveal = answer => {
-  const room = answer.closest('dialog');
-  if (room.scrollTop !== reveal.from) return;
+  const room = answer.closest('dialog'), drawing = $('.stays', room);
+  if (Math.abs(room.scrollTop - reveal.from) > 24) return;
   const r = answer.getBoundingClientRect(), under = r.bottom + 16 - room.getBoundingClientRect().bottom;
-  if (under > 0) room.scrollBy({ top: Math.min(under, r.top - $('.bar', room).getBoundingClientRect().bottom - 12), behavior: still() ? 'instant' : 'smooth' });
+  const edge = $('.bar', room).getBoundingClientRect().bottom + (drawing && getComputedStyle(drawing).position === 'sticky' ? drawing.offsetHeight : 0);
+  if (under > 0) room.scrollBy({ top: Math.min(under, r.top - edge - 12), behavior: still() ? 'instant' : 'smooth' });
 };
 ['click', 'change'].forEach(n => document.addEventListener(n, e => {
   const room = e.target.closest('dialog');
@@ -45,10 +46,10 @@ window.scene = function (canvas, { height, least = 104, images = [], paint, step
       s.W = W; s.H = H; ctx.imageSmoothingEnabled = false;
       paint(s);
     },
-    /* Digits of 3 x 5 pixels. Each number has the five rows of a letter. */
-    write(text, x, y, color) {
-      const LETTERS = { 0: '75557', 1: '26227', 2: '71747', 3: '71717', 4: '55711', 5: '74717', 6: '74757', 7: '71222', 8: '75757', 9: '75717', ':': '02020', '.': '00002', G: '74557', B: '65656', ' ': '00000' };
-      [...text].forEach((c, i) => [...LETTERS[c]].forEach((row, j) => [4, 2, 1].forEach((bit, k) => { if (row & bit) s.rect(color, x + i * 4 + k, y + j, 1, 1); })));
+    /* Digits of 3 x 5 pixels, or k times as large. Each number has the five rows of a letter. */
+    write(text, x, y, color, k = 1) {
+      const LETTERS = { '%': '51245', '€': '34743', 0: '75557', 1: '26227', 2: '71747', 3: '71717', 4: '55711', 5: '74717', 6: '74757', 7: '71222', 8: '75757', 9: '75717', ':': '02020', '.': '00002', G: '74557', B: '65656', ' ': '00000' };
+      [...text].forEach((c, i) => [...LETTERS[c]].forEach((row, j) => [4, 2, 1].forEach((bit, n) => { if (row & bit) s.rect(color, x + (i * 4 + n) * k, y + j * k, k, k); })));
     },
     /* The mouse drags and a finger taps, so a finger can still scroll the window. */
     drag(move) {

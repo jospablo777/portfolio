@@ -24,6 +24,7 @@
   --label-stats: #8e44ad; --label-stats-text: #c795e6;
   --label-data-sci: #27ae60; --label-data-sci-text: #4bd685;
   --label-mlops: #e67e22; --label-mlops-text: #efa650;
+  --label-interpret: #bd9a1f; --label-interpret-text: #e9cb5e;
   --label-api: #16a085; --label-api-text: #3fcfb1;
   --label-sim: #d6457f; --label-sim-text: #f38fb3;
   --label-ts: #5b6ee1; --label-ts-text: #a1adf5;
@@ -45,6 +46,7 @@
   --label-stats: #7a3a9c; --label-stats-text: #6b2d8f;
   --label-data-sci: #1e8b4f; --label-data-sci-text: #176b3d;
   --label-mlops: #c26a12; --label-mlops-text: #87490e;
+  --label-interpret: #94760f; --label-interpret-text: #66510a;
   --label-api: #128972; --label-api-text: #0c6554;
   --label-sim: #b8326a; --label-sim-text: #9c2558;
   --label-ts: #4453c4; --label-ts-text: #3a47ad;
@@ -86,6 +88,9 @@ p { text-wrap: pretty; }
 .art { width: 100%; aspect-ratio: var(--w) / var(--h); background-size: calc(var(--n) * 100%) 100%; image-rendering: pixelated; animation: frames calc(var(--n) * .3s) steps(var(--n), jump-none) infinite; }
 @keyframes frames { from { background-position-x: 0; } to { background-position-x: 100%; } }
 .art-room-fraud { background-image: url(../img/room-fraud.png); }
+.art-room-monitor { background-image: url(../img/room-monitor.png); animation-duration: 2s; }
+.art-room-explain { background-image: url(../img/room-explain.png); }
+.art-room-renovation { background-image: url(../img/room-renovation.png); animation-duration: 2.4s; }
 .art-room-orus { background-image: url(../img/room-orus.png); }
 .art-room-iowa { background-image: url(../img/room-iowa.png); }
 .art-room-pipeline { background-image: url(../img/room-pipeline.png); }
@@ -276,6 +281,7 @@ section > .wrap > h2, .job h2, .contact h2 { margin-bottom: 18px; }
 .l-causal { --c: var(--label-causal); --ct: var(--label-causal-text); }
 .l-data-sci { --c: var(--label-data-sci); --ct: var(--label-data-sci-text); }
 .l-mlops { --c: var(--label-mlops); --ct: var(--label-mlops-text); }
+.l-interpret { --c: var(--label-interpret); --ct: var(--label-interpret-text); }
 .l-api { --c: var(--label-api); --ct: var(--label-api-text); }
 .l-simulation { --c: var(--label-sim); --ct: var(--label-sim-text); }
 .l-time-series { --c: var(--label-ts); --ct: var(--label-ts-text); }
@@ -289,11 +295,14 @@ section > .wrap > h2, .job h2, .contact h2 { margin-bottom: 18px; }
 .room .art { border-bottom: 3px solid #130e14; }
 .room-text { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 16px; }
 .room h3 { font-size: 1.9375rem; }
+.room h3 + p:not(.room-name) { margin-top: 8px; }
 .room-name { color: var(--muted); font-size: .9375rem; margin: 5px 0 8px; }
 .room-text > p:not(.room-name) { line-height: 1.5; font-size: 1rem; }
 .room .chips { margin: 12px 0 14px; }
 .room-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: auto; }
 .plain-links { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-left: 4px; font-size: .9688rem; }
+#renovation .room-text::after { content: ''; flex: 1; margin-top: 11px; background: url(../img/paws.png) right bottom / 288px 168px no-repeat; image-rendering: pixelated; }
+.room.off .room-text::after { opacity: .3; }
 .room.off .art { animation: none; filter: brightness(.2) saturate(.35); }
 .room.off { --text: var(--muted); --link: var(--muted); }
 .room.off .chip { --c: var(--muted); --ct: var(--muted); }
@@ -371,6 +380,31 @@ dialog.app::backdrop { background: rgb(19 14 20 / .82); }
 .wide-range input { flex: 1 1 220px; min-width: 0; height: 32px; accent-color: var(--red); }
 .wide-range output { font-variant-numeric: tabular-nums; }
 .app input:focus-visible { outline-offset: 0; }
+
+/* The four questions of the monitor */
+.lights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+.lights li { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding: 9px 12px 10px; font-size: .9375rem; line-height: 1.35; background: var(--panel); box-shadow: inset 0 4px 0 var(--lamp); }
+.lights strong { display: flex; align-items: center; gap: 9px; font-size: 1rem; }
+.lights strong::before { content: ''; flex: none; width: 12px; height: 12px; background: var(--lamp); box-shadow: 0 0 0 3px var(--line); }
+.lights [data-state="o"] { --lamp: var(--ok); }
+.lights [data-state="w"] { --lamp: #f3c553; }
+.lights [data-state="a"] { --lamp: var(--alert); }
+.lights [data-state="f"] { --lamp: #a9812f; }
+
+/* The reasons of a score: the bars begin at the same line, and the ones that lower the score go to the left */
+.causes { display: grid; gap: 8px; margin-top: 14px; }
+.causes li { display: grid; grid-template-columns: 352px 1fr 58px; align-items: center; gap: 14px; }
+.cause-btn, .cause-rest { min-height: 42px; padding: 8px 12px; font-size: 1rem; line-height: 1.25; text-align: left; }
+.cause-btn { display: flex; align-items: center; gap: 10px; font-weight: 500; background: var(--panel); box-shadow: inset 0 0 0 2px var(--edge); }
+.cause-btn:hover { box-shadow: inset 0 0 0 2px var(--text); }
+.cause-btn::before { content: ''; flex: none; width: 11px; height: 11px; box-shadow: inset 0 0 0 2px var(--muted); }
+.cause-btn.changed::before { background: var(--focus); box-shadow: none; }
+.cause-rest { padding-left: 33px; color: var(--muted); }
+.cause-line { position: relative; align-self: stretch; min-height: 24px; }
+.cause-line::after { content: ''; position: absolute; left: 18.18%; top: -4px; bottom: -4px; width: 2px; background: var(--muted); }
+.cause-line i { position: absolute; top: calc(50% - 9px); height: 18px; background: var(--alert); transition: left .3s steps(6), width .3s steps(6); }
+.cause-line .less { background: var(--ok); }
+.cause-n { font: 400 1.75rem/1 var(--pixel); text-align: right; font-variant-numeric: tabular-nums; }
 
 /* The boxes of the feature store */
 .crates { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 18px 0 16px; padding-bottom: 12px; }
@@ -545,8 +579,18 @@ footer a:hover { color: #fff; }
   .bone-row { right: 0; bottom: 19px; gap: 0; justify-content: space-around; background: #3f2937; }
   .bone-row .bone { width: 26px; height: 14px; }
   .prize span { display: none; }
+  #renovation .room-text::after { content: none; }
+  .app .bar h2 { padding-right: 51px; } /* the place of the bone, so the title keeps its lines when it arrives */
+  .app .prize { margin-left: -51px; }
   .demo, .app-text { padding-inline: 16px; }
-  .switches { grid-template-columns: 1fr 1fr; }
+  .switches, .lights { grid-template-columns: 1fr 1fr; }
+  .causes { gap: 9px; }
+  .causes li { grid-template-columns: 1fr 50px; gap: 5px 8px; }
+  .cause-n { grid-area: 1 / 2; font-size: 1.5rem; }
+  .cause-line { grid-column: 1 / -1; min-height: 10px; }
+  .cause-line::after { top: 0; bottom: 0; }
+  .cause-line i { top: 0; height: 10px; }
+  .cause-rest { min-height: 0; padding-block: 5px 1px; }
   .crates { gap: 2px; margin-inline: -6px; font-size: .8438rem; }
   .crate { padding-inline: 0; }
   .crate > span span { display: block; }
@@ -559,6 +603,8 @@ footer a:hover { color: #fff; }
   .tally { gap: 6px; }
   .tally div { padding: 6px 8px; }
   .tally dt { font-size: .8438rem; }
+  .lights + .tally { grid-template-columns: 1fr 1fr; }
+  .lights li { padding: 8px 10px 9px; font-size: .8438rem; }
 }
 /* On small screens each answer opens under its question, and the room stays in view. The same limits are in interview.js. */
 @media (max-width: 720px), (max-height: 600px) {
@@ -570,6 +616,7 @@ footer a:hover { color: #fff; }
   .asks .open .reply { display: block; padding: 12px 6px 10px 14px; }
 }
 @media (max-width: 720px) and (min-height: 600px) {
+  .stays { position: sticky; top: var(--bar, 69px); z-index: 2; }
   .office { position: sticky; top: 61px; z-index: 2; }
   .asks li, .ask-btn { scroll-margin-top: calc(44.44vw - 24px); } /* a question stops below the room, whose height depends on the width */
 }
@@ -585,14 +632,17 @@ footer a:hover { color: #fff; }
   .top .wrap { width: calc(100% - 20px); }
 }
 .still *, .still *::before, .still *::after { animation: none !important; }
+.still .cause-line i { transition: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   #motion { display: none; }
 }
 @media (max-width: 345px) {
+  .app .bar h2 { font-size: 1.5rem; }
   .hello { --s: 2; }
   .ground .bed { left: 189px; }
+  .bone-row .bone { margin-inline: -1px; }
   .live .stop-text { font-size: .9375rem; line-height: 1.45; }
   .crate-art { width: 42px; height: 39px; }
 }
@@ -603,7 +653,7 @@ footer a:hover { color: #fff; }
   html { font-size: 74%; }
   body { font-size: 9.5pt; line-height: 1.45; }
   h2, .contact h2 { font-size: 22pt; margin-bottom: 2mm; }
-  .top, .belt, .belt-note, .street, .years, .filters, .roof, .ground, .ground-note, .sunrise, .goodbye, .hello, .art, .place, .desk-wrap, .bar, .photo, .office, .said, .played, .hero .cta, .ask .sub, .summary-actions, [data-open], [type="button"]:not(.ask-btn) { display: none !important; }
+  .top, .belt, .belt-note, .street, .years, .filters, .roof, #renovation, .ground, .ground-note, .sunrise, .goodbye, .hello, .art, .place, .desk-wrap, .bar, .photo, .office, .said, .played, .hero .cta, .ask .sub, .summary-actions, [data-open], [type="button"]:not(.ask-btn) { display: none !important; }
   .scene, .dawn, .contact { background: none; padding: 0; min-height: 0; }
   main > section, main > section > .wrap { padding: 0; margin: 0 0 5mm; min-height: 0; }
   .summary-body { grid-template-columns: 28mm 1fr; }

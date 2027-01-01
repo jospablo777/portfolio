@@ -1,6 +1,6 @@
 /* The last section remembers what the visitor played, only while the page is open. */
 (function ending() {
-  const box = $('#played'), list = $('ul', box), order = ['desk', 'cables', 'bar', 'bottles', 'memory', 'weeks', 'hours', 'bones', 'orders', 'mai', 'ask'];
+  const box = $('#played'), list = $('ul', box), order = ['desk', 'cables', 'watch', 'reasons', 'bar', 'bottles', 'memory', 'weeks', 'hours', 'bones', 'orders', 'mai', 'ask'];
   document.addEventListener('story', () => { // after prizes() of building.js, which counts the bones
     const notes = order.filter(k => Story.notes[k]).map(k => Story.notes[k]);
     box.hidden = !notes.length;
