@@ -53,7 +53,7 @@
     now.innerHTML = `<strong>Day ${day}. ${title}</strong> ${text}`;
     const both = tried.has('price_rise') && tried.has('careful_fraudsters');
     proof.hidden = !both && tried.size < 6;
-    proof.textContent = tried.size === 6 ? 'You broke the bank in six ways, and only two of them need a new model: the players and the thieves that learn. The other four have another remedy.'
+    proof.textContent = tried.size === 6 ? 'You broke the bank in six ways, and only two of them need a new model: the players and the thieves who learn. The other four have another remedy.'
       : 'The prices changed the payments and did no harm. The thieves changed nothing that the first three questions can see, and the bank lost the most money. With one question, the monitor would miss one of the two.';
     Story.add('watch', `I broke the simulated bank in ${tried.size === 1 ? 'one way' : `${tried.size} ways`}, and the monitor noticed.`);
     reveal(now);
